@@ -1,0 +1,15 @@
+﻿namespace MamaBites_UI.Dtos.PSingleDtos
+{
+    public class ResultPSingleWithMealUserByUserDto
+    {
+        public int PSId { get; set; }
+        public string Name { get; set; }
+        public string Description1 { get; set; }
+        public string Description2 { get; set; }
+        public decimal Price { get; set; }
+        public string VideoUrl { get; set; }
+        public string UserName { get; set; }
+        public string MealName { get; set; }
+        public bool IsActive { get; set; }
+    }
+}

@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_DefaultLayout.cshtml";
+}
+
+@await Component.InvokeAsync("_DefaultTitleComponentPartial")
+
+@await Component.InvokeAsync("_DefaultHomePageProductList")
+
+@await Component.InvokeAsync("_DefaultWhoWeAreComponentPartial")
+
+@await Component.InvokeAsync("_DefaultProductListExploreCitiesComponentPartial")
+
+@await Component.InvokeAsync("_DefaultOurTestimonialComponentPartial")
+
+@await Component.InvokeAsync("_DefaultBrandComponentPartial")

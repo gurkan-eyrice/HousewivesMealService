@@ -1,0 +1,35 @@
+﻿@model GetByIdOrderDto
+@{
+    ViewData["Title"] = "PaymentSuccess";
+    Layout = "~/Views/Cart/Index.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow text-center">
+        <div class="card-header bg-success text-white">
+            <h4>✅ Ödemeniz Başarılı!</h4>
+        </div>
+        <div class="card-body">
+            <p class="fs-5">Siparişiniz başarıyla alındı. Sipariş durumunu <strong>Aktif Siparişler</strong> kısmından takip edebilirsiniz.</p>
+
+            <!-- Buraya ekliyoruz -->
+            <p class="fs-5 mt-3">
+                📦 <strong>Sipariş Numaranız:</strong> @Model.OrderCode
+            </p>
+
+            <a href="/CustomerActiveOrders/Index" class="btn btn-primary mt-3">
+                📋 Aktif Siparişleri Gör
+            </a>
+
+            <p class="text-muted mt-3">10 saniye içinde otomatik olarak yönlendirileceksiniz...</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        setTimeout(function () {
+            window.location.href = "/CustomerActiveOrders/Index";
+        }, 10000);
+    </script>
+}

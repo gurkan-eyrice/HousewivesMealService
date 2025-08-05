@@ -1,0 +1,146 @@
+﻿@{
+    ViewData["Title"] = "Yeni Şube Oluştur";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-light rounded p-4">
+                <h4 class="mb-4 text-center">Yeni Şube Oluştur</h4>
+
+                <form id="branchForm" action="/Branch/CreateBranch" method="POST" enctype="multipart/form-data">
+
+                    <div class="card-body media align-items-center">
+                        <div class="media-body ml-4">
+                            <label class="btn btn-outline-primary">
+                                Upload new photo
+                                <input class="form-control" type="file" name="PictureImage" accept="image/*" required>
+                                <input type="hidden" name="ImgUrl" />
+                                <div class="text-light small mt-1">Allowed JPG, WEB or PNG.</div>
+                        </div>
+                    </div>
+                    <hr class="border-light m-0">
+
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingName" name="Name" placeholder="Adı" required />
+                        <label for="floatingName">Adı</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingUserName" name="UserName" placeholder="Kullanıcı Adı" required />
+                        <label for="floatingUserName">Kullanıcı Adı</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="floatingEmail" name="Email"
+                               placeholder="mail@example.com"
+                               pattern="^[a-zA-Z0-9._%+-]+@@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                               title="Geçerli bir e-posta adresi giriniz."
+                               required />
+                        <label for="floatingEmail">Email</label>
+                    </div>
+
+
+                    <div class="form-floating mb-3 position-relative">
+                        <input type="password" class="form-control" id="floatingPassword" name="PasswordHash"
+                               placeholder="Şifre"
+                               pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
+                               title="Şifre en az 8 karakter, bir büyük harf, bir küçük harf ve bir sayı içermelidir."
+                               required />
+                        <label for="floatingPassword">Şifre</label>
+                        <button type="button" class="btn btn-sm btn-outline-secondary position-absolute top-50 end-0 translate-middle-y me-2" onclick="togglePassword('floatingPassword', this)">
+                            <i class="fa fa-eye"></i>
+                        </button>
+                    </div>
+
+                    <div class="form-floating mb-3 position-relative">
+                        <input type="password" class="form-control" id="floatingConfirmPassword"
+                               placeholder="Şifreyi Tekrar Yazınız"
+                               pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
+                               title="Şifre en az 8 karakter, bir büyük harf, bir küçük harf ve bir sayı içermelidir."
+                               required />
+                        <label for="floatingConfirmPassword">Şifreyi Tekrar Yazınız</label>
+                        <button type="button" class="btn btn-sm btn-outline-secondary position-absolute top-50 end-0 translate-middle-y me-2" onclick="togglePassword('floatingConfirmPassword', this)">
+                            <i class="fa fa-eye"></i>
+                        </button>
+                    </div>
+
+
+                    <div class="form-floating mb-3">
+                        <input type="tel" class="form-control" id="floatingPhone" name="PhoneNumber" placeholder="+901234567890" required pattern="^\+90\d{10}$" />
+                        <label for="floatingPhone">Telefon (+90)</label>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-4 form-floating">
+                            <select class="form-select" id="floatingCity" name="CityKey" required>
+                                <option value="" disabled selected>Şehir</option>
+                                @foreach (var city in Model)
+                                {
+                                    <option value="@city.sehir_key" data-name="@city.sehir_title">@city.sehir_title</option>
+                                }
+                            </select>
+                            <label for="floatingCity">Şehir</label>
+                            <input type="hidden" id="hiddenCity" name="City">
+                        </div>
+
+                        <div class="col-md-4 form-floating">
+                            <select class="form-select" id="floatingRegion" name="RegionKey" required>
+                                <option value="" disabled selected>İlçe</option>
+                            </select>
+                            <label for="floatingRegion">İlçe</label>
+                            <input type="hidden" id="hiddenRegion" name="Region">
+                        </div>
+
+                        <div class="col-md-4 form-floating">
+                            <select class="form-select" id="floatingNeighbourhood" name="NeighbourhoodKey" required>
+                                <option value="" disabled selected>Mahalle</option>
+                            </select>
+                            <label for="floatingNeighbourhood">Mahalle</label>
+                            <input type="hidden" id="hiddenNeighbourhood" name="Neighbourhood">
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-3 form-floating">
+                            <input type="text" class="form-control" id="floatingPostalCode" name="PostalCode" placeholder="34000" required />
+                            <label for="floatingPostalCode">Posta Kodu</label>
+                        </div>
+                        <div class="col-md-3 form-floating">
+                            <input type="text" class="form-control" id="floatingStreet" name="Street" placeholder="Cadde" required />
+                            <label for="floatingStreet">Cadde</label>
+                        </div>
+                        <div class="col-md-3 form-floating">
+                            <input type="text" class="form-control" id="floatingBuildingNumber" name="BuildingNumber" placeholder="No" required />
+                            <label for="floatingBuildingNumber">Bina No</label>
+                        </div>
+                        <div class="col-md-3 form-floating">
+                            <input type="text" class="form-control" id="floatingApartment" name="Apartment" placeholder="Daire" required />
+                            <label for="floatingApartment">Daire</label>
+                        </div>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingAddress" name="Address" placeholder="Açık Adres" required />
+                        <label for="floatingAddress">Açık Adres</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <textarea class="form-control" placeholder="Şube hakkında açıklama" id="floatingDescription" name="Description" style="height: 100px" required></textarea>
+                        <label for="floatingDescription">Açıklama</label>
+                    </div>
+
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger text-center mb-3">
+                            @TempData["ErrorMessage"]
+                        </div>
+                    }
+
+                    <button type="submit" class="btn btn-primary py-3 w-100">Şubeyi Oluştur</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

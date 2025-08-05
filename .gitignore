@@ -1,0 +1,102 @@
+# Build results
+bin/
+obj/
+out/
+[Ll]og/
+*.log
+
+# Visual Studio files
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ASP.NET Core secrets
+secrets.json
+
+# Dotnet CLI
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ASP.NET Core environment-specific files
+appsettings.Development.json
+appsettings.Local.json
+appsettings.Test.json
+
+# Resharper
+_ReSharper*/
+*.ReSharper
+*.DotSettings.user
+
+# Rider
+.idea/
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# JetBrains Rider
+.idea/
+
+# User-specific files
+*.swp
+*.bak
+*.tmp
+*.tmp.*
+
+# SQL Server files
+*.mdf
+*.ldf
+
+# Logs
+*.log
+*.nlog
+
+# Test results
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+*.testsettings
+*.vsmdi
+
+# NuGet
+*.nupkg
+.nuget/
+packages/
+*.snupkg
+
+# Entity Framework Migrations Snapshots (optional)
+**/*.Designer.cs
+**/*ContextModelSnapshot.cs
+
+# Backup files
+*.bak
+*.old
+
+# Publish directory
+publish/
+wwwroot/dist/
+wwwroot/node_modules/
+node_modules/
+
+# Web config transforms
+web.*.config
+
+# Others
+.DS_Store
+.env
+.env.local
+.env.*.local
+
+# Ignore secrets or private configuration
+appsettings.json
+
+# Optional: ignore images/videos uploaded by users (if stored locally)
+wwwroot/uploads/
+wwwroot/images/
+wwwroot/videos/

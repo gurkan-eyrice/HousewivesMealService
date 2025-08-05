@@ -1,0 +1,31 @@
+﻿@model UpdateTestimonialDto
+
+@{
+    ViewData["Title"] = "UpdateTestimonial";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h6 class="mb-4">Müşteri Yorumları Güncelle</h6>
+                <form method="post">
+                    <input type="hidden" asp-for="TId" />
+                    <label>Müşteri Adı</label>
+                    <input type="text" asp-for="Name" class="form-control" />
+                    <br />
+                    <label>Müşteri Mesleği</label>
+                    <input type="text" asp-for="Occupation" class="form-control" />
+                    <br />
+                    <div class="card p-3 mb-3">
+                        <label>Açıklama</label>
+                        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                    </div>
+                    <br />
+                    <button class="btn btn-success">Müşteri Yorum Güncelle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

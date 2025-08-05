@@ -1,0 +1,165 @@
+﻿@model List<MamaBites_UI.Models.DefaultTitleViewModel>
+
+<section class="w3l-cover-3">
+    <div class="cover top-bottom" style="background-image: url('@ViewBag.imgUrl')">
+        <div class="container">
+            <div class="middle-section text-center">
+                <div class="section-width">
+                    <p>@ViewBag.titlee</p>
+                    <h2>@ViewBag.subTitle</h2>
+                    <br /><br /><br /><br />
+
+                    <div class="button-group">
+                        <button id="buttonYemekler" class="btn-secondary">Yemekler</button>
+                        <button id="buttonKullanicilar" class="btn-secondary">Kullanıcılar</button>
+                    </div>
+
+                    <!-- Yemekler Arama Formu -->
+                    <form action="/Default/SearchMeal" class="w3l-cover-3-gd" method="post">
+                        <input type="text" id="input1" list="keywords" name="text1"
+                               placeholder="Enter keywords for Yemekler"
+                               required class="custom-input" autocomplete="off">
+                        <button id="buttonSubmit1" type="submit" class="btn-primary">Search</button>
+                        <div class="result-box"></div>
+                    </form>
+
+                    <!-- Kullanıcılar Arama Formu -->
+                    <form action="/Default/SearchUser" class="w3l-cover-3-gd" method="post">
+                        <input type="text" id="input2" list="keywords2" name="text2"
+                               placeholder="Enter keywords for Kullanıcılar"
+                               required class="custom-input" autocomplete="off">
+                        <button id="buttonSubmit2" type="submit" class="btn-primary">Search</button>
+                        <div class="result-box-user"></div>
+                    </form>
+                </div>
+
+                <section id="bottom" class="demo">
+                    <a href="#bottom"><span></span>Scroll</a>
+                </section>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        let availableMeals = [];
+        let availableUsers = [];
+        let selectedIndexMeals = -1;
+        let selectedIndexUsers = -1;
+
+        const inputMeal = document.getElementById("input1");
+        const inputUser = document.getElementById("input2");
+        const resultsBoxMeal = document.querySelector(".result-box");
+        const resultsBoxUser = document.querySelector(".result-box-user");
+
+        // Yemekler API Çağrısı
+        fetch('https://localhost:7103/api/Meals')
+            .then(response => response.json())
+            .then(data => {
+                availableMeals = data
+                    .filter(item => item.isActive) // Sadece aktif olanları al
+                    .map(item => item.name);
+            })
+            .catch(error => console.log('API hatası (Meals):', error));
+
+        // Kullanıcılar API Çağrısı
+        fetch('https://localhost:7103/api/Users')
+            .then(response => response.json())
+            .then(data => {
+                availableUsers = data
+                    .filter(user => user.isActive) // Aktif kullanıcıları al
+                    .map(user => user.userName);
+            })
+            .catch(error => console.log('API hatası (Users):', error));
+
+        // Yemekler için event listener
+        inputMeal.addEventListener("keyup", function (event) {
+            handleSearch(event, inputMeal, availableMeals, resultsBoxMeal, "meal");
+        });
+
+        // Kullanıcılar için event listener
+        inputUser.addEventListener("keyup", function (event) {
+            handleSearch(event, inputUser, availableUsers, resultsBoxUser, "user");
+        });
+
+        function handleSearch(event, input, dataList, resultsBox, type) {
+            let inputValue = input.value.trim();
+            let result = [];
+
+            if (inputValue.length) {
+                result = dataList.filter((keyword) =>
+                    keyword.toLowerCase().includes(inputValue.toLowerCase())
+                );
+            }
+
+            displayResults(result, resultsBox, input, type);
+
+            if (!result.length) {
+                resultsBox.style.display = "none";
+            }
+
+            // Aşağı ve yukarı oklarla seçim
+            if (event.key === "ArrowDown") {
+                if (type === "meal") selectedIndexMeals = (selectedIndexMeals + 1) % result.length;
+                else selectedIndexUsers = (selectedIndexUsers + 1) % result.length;
+                highlightSelected(resultsBox, type);
+            } else if (event.key === "ArrowUp") {
+                if (type === "meal")
+                    selectedIndexMeals = (selectedIndexMeals - 1 + result.length) % result.length;
+                else selectedIndexUsers = (selectedIndexUsers - 1 + result.length) % result.length;
+                highlightSelected(resultsBox, type);
+            } else if (event.key === "Enter") {
+                if (type === "meal" && selectedIndexMeals > -1) {
+                    input.value = result[selectedIndexMeals];
+                } else if (type === "user" && selectedIndexUsers > -1) {
+                    input.value = result[selectedIndexUsers];
+                }
+                resultsBox.style.display = "none";
+            } else if (event.key === "Escape") {
+                resultsBox.style.display = "none";
+            }
+        }
+
+        function displayResults(result, resultsBox, input, type) {
+            resultsBox.innerHTML = "";
+
+            if (result.length === 0) {
+                resultsBox.style.display = "none";
+                return;
+            }
+
+            let ul = document.createElement("ul");
+            result.forEach((item, index) => {
+                let li = document.createElement("li");
+                li.textContent = item;
+                li.addEventListener("click", function () {
+                    input.value = item;
+                    resultsBox.style.display = "none";
+                });
+                ul.appendChild(li);
+            });
+
+            resultsBox.appendChild(ul);
+            resultsBox.style.display = "block";
+        }
+
+        function highlightSelected(resultsBox, type) {
+            let items = resultsBox.querySelectorAll("li");
+            let selectedIndex = type === "meal" ? selectedIndexMeals : selectedIndexUsers;
+            items.forEach((item, index) => {
+                item.classList.toggle("highlight", index === selectedIndex);
+            });
+        }
+
+        // Sayfada boş bir yere tıklandığında öneri kutusunu kapat
+        document.addEventListener("click", function (event) {
+            if (!inputMeal.contains(event.target) && !resultsBoxMeal.contains(event.target)) {
+                resultsBoxMeal.style.display = "none";
+            }
+            if (!inputUser.contains(event.target) && !resultsBoxUser.contains(event.target)) {
+                resultsBoxUser.style.display = "none";
+            }
+        });
+    });
+</script>

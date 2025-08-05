@@ -1,0 +1,91 @@
+﻿@model List<ResultOrderWithPSingleNameDto>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/SalesPerson/Views/LayoutSalesPerson/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4 shadow-sm">
+                <h4 class="mb-4 text-danger">Geçmiş Siparişlerim</h4>
+                <form id="deleteForm" method="post" action="/SalesPerson/MyOrdersDelivered/DeleteAll">
+                    <button type="submit" class="btn btn-danger mb-3">
+                        <i class="fa fa-trash-alt"></i> Tümünü Sil
+                    </button>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped align-middle text-center">
+                            <thead class="table-danger">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Yemek Adı</th>
+                                    <th>Yemek Kodu</th>
+                                    <th>Alıcı Adı</th>
+                                    <th>Detay</th>
+                                    <th class="text-danger">Sil</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    int count = 1;
+                                }
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td><strong>@count</strong></td>
+                                        <td>@item.PSingleName</td>
+                                        <td><span class="badge bg-info text-dark">@item.OrderCode</span></td>
+                                        <td>@item.BuyerFirstName @item.BuyerLastName</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-info" onclick="toggleDetails('details-@item.OrderId')">
+                                                <i class="fa fa-info-circle"></i> Bilgi
+                                            </button>
+                                        </td>
+                                        <td>
+                                            <a href="/SalesPerson/MyOrdersDelivered/Delete/@item.OrderId" class="btn btn-danger btn-sm">
+                                                <i class="fa fa-trash"></i> Sil
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr id="details-@item.OrderId" class="d-none bg-light">
+                                        <td colspan="6">
+                                            <div class="p-3 border rounded shadow-sm bg-white">
+                                                <h6 class="text-secondary mb-3">Yemek Detayları</h6>
+                                                <ul class="list-group list-group-flush text-start">
+                                                    <li class="list-group-item">
+                                                        <strong>Tarih:</strong> @item.Date.ToString("dd/MM/yyyy")
+                                                    </li>
+                                                    <li class="list-group-item">
+                                                        <strong>Saat:</strong> @item.Time.ToString(@"hh\:mm")
+                                                    </li>
+                                                    <li class="list-group-item">
+                                                        <strong>Şube:</strong> @item.DistrictName
+                                                    </li>
+                                                    <li class="list-group-item">
+                                                        <strong>Fiyat:</strong> @item.PSinglePrice ₺
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <input type="hidden" name="orderIds" value="@item.OrderId" />
+                                    count++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function toggleDetails(id) {
+            event.preventDefault();
+            var element = document.getElementById(id);
+            element.classList.toggle("d-none");
+        }
+    </script>
+}

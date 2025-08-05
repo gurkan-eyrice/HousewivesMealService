@@ -1,0 +1,173 @@
+﻿@model List<UserWithDocumentsViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+
+                <table class="table table-striped table-bordered" id="userTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">Ad ve Soyad</th>
+                            <th scope="col">İletişim Bilgileri</th>
+                            <th scope="col">Onayla</th>
+                            <th scope="col">Reddet</th>
+                            <th scope="col">Detaylar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.User.Name @item.User.Surname</td>
+                                <td>
+                                    Email: @item.User.Email <br>
+                                    Telefon: @item.User.PhoneNumber
+                                </td>
+                                <td>
+                                    <a href="javascript:void(0);" onclick="openModal('@item.User.UserId', 'approve', '@item.User.Email')" class="btn btn-outline-warning">Onayla</a>
+                                </td>
+                                <td>
+                                    <a href="javascript:void(0);" onclick="openModal('@item.User.UserId', 'reject', '@item.User.Email')" class="btn btn-outline-secondary">Reddet</a>
+                                </td>
+
+                                <td>
+                                    <button class="btn btn-outline-info" onclick="toggleDetails('details-@item.User.UserId')">Detay</button>
+                                </td>
+                            </tr>
+
+                            <tr id="details-@item.User.UserId" class="d-none">
+                                <td colspan="5">
+                                    <table class="table table-sm table-hover">
+                                        <tbody>
+                                            <tr>
+                                                <th scope="row">Ad</th>
+                                                <td>@item.User.Name</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Soyad</th>
+                                                <td>@item.User.Surname</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Kullanıcı Adı</th>
+                                                <td>@item.User.UserName</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Doğum Tarihi</th>
+                                                <td>@item.User.BirthDate.ToString("dd/MM/yyyy")</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Adres</th>
+                                                <td>
+                                                    <strong>Şehir:</strong> @item.User.City <br>
+                                                    <strong>Bölge:</strong> @item.User.Region <br>
+                                                    <strong>Mahalle:</strong> @item.User.Neighbourhood <br>
+                                                    <strong>Sokak:</strong> @item.User.Street <br>
+                                                    <strong>Bina No:</strong> @item.User.BuildingNumber <br>
+                                                    <strong>Daire:</strong> @item.User.Apartment <br>
+                                                    <strong>Posta Kodu:</strong> @item.User.PostalCode
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Adres</th>
+                                                <td>@item.User.Address</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Rol</th>
+                                                <td>@item.User.Role</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Oluşturulma Tarihi</th>
+                                                <td>@item.User.CreatedDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Belgeler</th>
+                                                <td>
+                                                    @if (item.Documents != null && item.Documents.Any())
+                                                    {
+                                                        <ul>
+                                                            @foreach (var doc in item.Documents)
+                                                            {
+                                                                <li>
+                                                                    <a href="@doc.DocumentUrl" target="_blank">Belgeyi Görüntüle</a>
+                                                                </li>
+                                                            }
+                                                        </ul>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span>Belge bulunmamaktadır.</span>
+                                                    }
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="confirmationForm" method="post" action="/ApproveUser/ProcessAction">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmationModalLabel">Kullanıcı İşlemi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="userId" name="userId">
+                    <input type="hidden" id="actionType" name="actionType">
+                    <input type="hidden" id="email" name="email">
+
+                    <label for="messageInput" class="form-label">Mesajınızı Giriniz:</label>
+                    <textarea id="messageInput" name="message" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                    <button type="submit" class="btn btn-primary">Gönder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    // Detayları açıp kapatmak için fonksiyon
+    function toggleDetails(detailId) {
+        var detailRow = document.getElementById(detailId);
+        detailRow.classList.toggle('d-none');
+    }
+
+            function openModal(userId, actionType, email) {
+        document.getElementById("userId").value = userId;
+        document.getElementById("actionType").value = actionType;
+        document.getElementById("email").value = email;
+
+        var messageInput = document.getElementById("messageInput");
+        messageInput.value = ""; // Önce eski mesajı temizle
+
+        // Varsayılan mesajı belirleme
+        if (actionType === "approve") {
+            messageInput.value = "Hesabınız Onaylanmıştır. İyi Satışlar Dileriz.";
+        } else if (actionType === "reject") {
+            messageInput.value = "Hesabınız İstenen Kriterleri Karşılamadığından Reddedilmiştir.";
+        }
+
+        var modal = new bootstrap.Modal(document.getElementById("confirmationModal"));
+        modal.show();
+    }
+</script>

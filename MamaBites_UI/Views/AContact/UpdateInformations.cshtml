@@ -1,0 +1,48 @@
+﻿@model UpdateFooterDto
+
+@{
+    ViewData["Title"] = "İletişim Bilgileri Güncelle";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h6 class="mb-4">İletişim Bilgileri Güncelleme</h6>
+                <form method="post" asp-action="UpdateInformations" asp-controller="AContact">
+                    <input type="hidden" asp-for="FooterId" />
+
+                    <div class="mb-3">
+                        <label for="Address" class="form-label">Adres</label>
+                        <input type="text" asp-for="Address" class="form-control" id="Address" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="PhoneNumber" class="form-label">Telefon Numarası</label>
+                        <input type="tel" asp-for="PhoneNumber" class="form-control" id="PhoneNumber" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="TelNumber" class="form-label">İletişim Numarası</label>
+                        <input type="tel" asp-for="TelNumber" class="form-control" id="TelNumber" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Mail" class="form-label">Mail</label>
+                        <input type="email" asp-for="Mail" class="form-control" id="Mail" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Location" class="form-label">Lokasyon</label>
+                        <textarea asp-for="LocationUrl" class="form-control" id="Location" rows="3" style="resize: none; overflow-wrap: break-word;" required></textarea>
+                    </div>
+
+
+                    <button type="submit" class="btn btn-success">Güncelle</button>
+                    <a href="/AContact" class="btn btn-secondary">Geri Dön</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

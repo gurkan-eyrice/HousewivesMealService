@@ -1,0 +1,9 @@
+﻿namespace MamaBites_Api.Dtos.PSingleAmenitiesDtos
+{
+    public class UpdatePSingleAmenitiesDto
+    {
+        public int AmenitiesId { get; set; }
+        public string AmenitiesName { get; set; }
+        public int PSId { get; set; }
+    }
+}

@@ -1,0 +1,164 @@
+﻿@model PSBuyingViewModel
+
+@{
+    bool isAuthenticated = User.Identity.IsAuthenticated;
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+<form asp-controller="PropertySingle" asp-action="BuyTicket" method="post" id="buyTicketForm">
+    <input type="hidden" name="PSingleId" value="@Model.PropertySingle.PSId" />
+    <input type="hidden" name="DealerId" value="@Model.PropertySingle.UserId" />
+    <div class="sidebar-widget popular-posts">
+        <div class="sidebar-title">
+            <h4>Satın Alma İsteği Gönder</h4>
+        </div>
+
+        <article class="post">
+            <div class="text mb-0">
+                <div class="mb-2">
+                    <label for="date">Yemeği Alacağınız:</label>
+                    <br />
+                    <label for="date">Tarih</label>
+                    <input type="date" id="date" name="Date" class="form-control">
+                </div>
+                <div class="mb-2">
+                    <label for="time">Saat</label>
+                    <input type="time" id="time" name="Time" class="form-control" step="3600">
+                </div>
+                <div class="mb-3">
+                    <label for="district">Şube</label>
+
+                    <div class="custom-dropdown">
+                        <div class="custom-dropdown-selected">-- Şube Seçiniz --</div>
+                        <ul class="custom-dropdown-list">
+                            @foreach (var branches in Model.Branches)
+                            {
+                                <li data-value="@branches.UserId">@branches.Name</li>
+                            }
+                        </ul>
+                        <!-- Seçilen değeri formda göndermek için gizli input -->
+                        <input type="hidden" name="DistrictId" id="districtHiddenInput" value="">
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <button type="submit" class="btn btn-primary btn-style w-100" id="buyTicketButton">Satıcıya İstek Gönder</button>
+    </div>
+</form>
+
+<style>
+    .custom-dropdown {
+        position: relative;
+        user-select: none;
+    }
+
+    .custom-dropdown-selected {
+        padding: 6px 10px;
+        border: 1px solid #ccc;
+        background: #fff;
+        cursor: pointer;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .custom-dropdown-list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        border: 1px solid #ccc;
+        background: #fff;
+        max-height: 120px;
+        overflow-y: auto;
+        display: none;
+        z-index: 999;
+        border-radius: 4px;
+    }
+
+        .custom-dropdown-list li {
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+            .custom-dropdown-list li:hover {
+                background-color: #f0f0f0;
+            }
+</style>
+
+<script>
+    document.getElementById("buyTicketButton").addEventListener("click", function(event) {
+        // Kullanıcının giriş yapıp yapmadığını kontrol et
+        var isAuthenticated = @isAuthenticated.ToString().ToLower(); // Razor'dan gelen değer
+
+        if (!isAuthenticated) {
+            // Giriş yapılmamışsa login sayfasına yönlendir
+            event.preventDefault(); // Form gönderimini engelle
+            window.location.href = '/Login/Index'; // Login sayfasına yönlendir
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const dropdown = document.querySelector('.custom-dropdown');
+        const selected = dropdown.querySelector('.custom-dropdown-selected');
+        const list = dropdown.querySelector('.custom-dropdown-list');
+        const hiddenInput = document.getElementById('districtHiddenInput');
+
+        selected.addEventListener('click', function() {
+            list.style.display = (list.style.display === 'block') ? 'none' : 'block';
+        });
+
+        list.querySelectorAll('li').forEach(function(item) {
+            item.addEventListener('click', function() {
+                const value = this.getAttribute('data-value');
+                const text = this.textContent;
+
+                selected.textContent = text;
+                hiddenInput.value = value;
+                list.style.display = 'none';
+            });
+        });
+
+        // Dropdown dışına tıklanınca kapat
+        document.addEventListener('click', function(e) {
+            if (!dropdown.contains(e.target)) {
+                list.style.display = 'none';
+            }
+        });
+    });
+
+    document.getElementById("buyTicketForm").addEventListener("submit", function (event) {
+        var date = document.getElementById("date").value;
+        var time = document.getElementById("time").value;
+        var district = document.getElementById("districtHiddenInput").value;
+
+        var errorMessages = [];
+
+        if (!date) {
+            errorMessages.push("Lütfen bir tarih seçin.");
+        }
+        if (!time) {
+            errorMessages.push("Lütfen bir saat seçin.");
+        }
+        if (!district) {
+            errorMessages.push("Lütfen bir şube seçin.");
+        }
+
+        if (errorMessages.length > 0) {
+            event.preventDefault(); // Form gönderimini engelle
+            alert(errorMessages.join("\n")); // Uyarıları göster
+        }
+    });
+</script>

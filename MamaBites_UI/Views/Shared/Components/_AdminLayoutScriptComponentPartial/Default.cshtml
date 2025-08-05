@@ -1,0 +1,165 @@
+﻿<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/dashmin-1.0.0/lib/chart/chart.min.js"></script>
+<script src="~/dashmin-1.0.0/lib/easing/easing.min.js"></script>
+<script src="~/dashmin-1.0.0/lib/waypoints/waypoints.min.js"></script>
+<script src="~/dashmin-1.0.0/lib/owlcarousel/owl.carousel.min.js"></script>
+<script src="~/dashmin-1.0.0/lib/tempusdominus/js/moment.min.js"></script>
+<script src="~/dashmin-1.0.0/lib/tempusdominus/js/moment-timezone.min.js"></script>
+<script src="~/dashmin-1.0.0/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+<!-- Template Javascript -->
+<script src="~/dashmin-1.0.0/js/main.js"></script>
+
+<script>
+    $(document).ready(function() {
+        // Modal açıldığında video oynat
+        $('.modal').on('shown.bs.modal', function () {
+            var videoId = $(this).find('video').attr('id');
+            var video = document.getElementById(videoId);
+            video.play();
+        });
+
+        // Modal kapandığında video duraklat ve sıfırla
+        $('.modal').on('hidden.bs.modal', function () {
+            var videoId = $(this).find('video').attr('id');
+            var video = document.getElementById(videoId);
+            video.pause();
+            video.currentTime = 0;
+        });
+    });
+</script>
+
+<script>
+                           $(document).ready(function () {
+        // Şehir seçildiğinde ilçeleri getir
+        $("#floatingCity").change(function () {
+            var cityName = $(this).find(':selected').data('name'); // Seçili şehrin ismi
+            $('#hiddenCity').val(cityName); // Gizli input'a kaydet
+
+            var cityKey = $(this).val();
+            var districtDropdown = $("#floatingRegion");
+
+            districtDropdown.html('<option disabled selected>Yükleniyor...</option>');
+            $("#floatingNeighbourhood").html('<option disabled selected>Mahalle Seçiniz</option>'); // Mahalleyi sıfırla
+
+            $.ajax({
+                url: 'https://localhost:7103/api/GetLocation/turkey-districts',
+                type: 'GET',
+                data: { cityKey: cityKey },
+                success: function (data) {
+                    districtDropdown.empty();
+                    districtDropdown.append('<option value="" disabled selected>İlçe Seçiniz</option>');
+
+                    $.each(data, function (index, district) {
+                        districtDropdown.append('<option value="' + district.ilce_key + '" data-name="' + district.ilce_title + '">' + district.ilce_title + '</option>');
+                    });
+                },
+                error: function () {
+                    districtDropdown.html('<option disabled selected>İlçeler yüklenemedi</option>');
+                }
+            });
+        });
+
+        // İlçe seçildiğinde mahalleleri getir
+        $("#floatingRegion").change(function () {
+            var regionName = $(this).find(':selected').data('name'); // Seçili ilçenin ismi
+            $('#hiddenRegion').val(regionName); // Gizli input'a kaydet
+
+            var districtKey = $(this).val();
+            var neighbourhoodDropdown = $("#floatingNeighbourhood");
+
+            neighbourhoodDropdown.html('<option disabled selected>Yükleniyor...</option>');
+
+            $.ajax({
+                url: 'https://localhost:7103/api/GetLocation/turkey-neighbourhoods',
+                type: 'GET',
+                data: { districtKey: districtKey },
+                success: function (data) {
+                    neighbourhoodDropdown.empty();
+                    neighbourhoodDropdown.append('<option value="" disabled selected>Mahalle Seçiniz</option>');
+
+                    $.each(data, function (index, neighbourhood) {
+                        neighbourhoodDropdown.append('<option value="' + neighbourhood.mahalle_key + '" data-name="' + neighbourhood.mahalle_title + '">' + neighbourhood.mahalle_title + '</option>');
+                    });
+                },
+                error: function () {
+                    neighbourhoodDropdown.html('<option disabled selected>Mahalleler yüklenemedi</option>');
+                }
+            });
+        });
+
+        // Mahalle seçildiğinde ismi gizli input'a aktar
+        $('#floatingNeighbourhood').change(function () {
+            var neighbourhoodName = $(this).find(':selected').data('name'); // Seçili mahalle ismi
+            $('#hiddenNeighbourhood').val(neighbourhoodName); // Gizli input'a kaydet
+        });
+    });
+                document.getElementById('floatingPhone').addEventListener('focus', function() {
+        if (!this.value.startsWith('+90')) {
+            this.value = '+90';
+        }
+    });
+
+        document.getElementById('floatingPhone').addEventListener('input', function() {
+        let phoneNumber = this.value.replace(/[^\d]/g, ''); // Sadece rakamlar
+        if (!phoneNumber.startsWith('90')) {
+            phoneNumber = '90' + phoneNumber;
+        }
+        phoneNumber = phoneNumber.slice(0, 12); // +90 dahil 12 karakter
+        this.value = '+' + phoneNumber;
+    });
+</script>
+
+<script>
+    // Şifre göster/gizle fonksiyonu
+    function togglePassword(inputId, button) {
+        const input = document.getElementById(inputId);
+        const icon = button.querySelector('i');
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            input.type = "password";
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
+
+    // Regex şifre kontrolü (JS tarafı)
+    function isValidPassword(password) {
+        const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+        return regex.test(password);
+    }
+
+        // Email geçerliliği kontrolü (JS)
+    function isValidEmail(email) {
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        return emailRegex.test(email);
+    }
+
+    document.getElementById('branchForm').addEventListener('submit', function (e) {
+        const email = document.getElementById('floatingEmail').value;
+        const password = document.getElementById('floatingPassword').value;
+        const confirmPassword = document.getElementById('floatingConfirmPassword').value;
+
+        if (!isValidEmail(email)) {
+            e.preventDefault();
+            alert('Lütfen geçerli bir e-posta adresi giriniz.');
+            return;
+        }
+
+        if (!isValidPassword(password)) {
+            e.preventDefault();
+            alert('Şifre en az 8 karakter, bir büyük harf, bir küçük harf ve bir sayı içermelidir.');
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            e.preventDefault();
+            alert('Şifreler uyuşmuyor. Lütfen kontrol edin.');
+        }
+    });
+
+</script>

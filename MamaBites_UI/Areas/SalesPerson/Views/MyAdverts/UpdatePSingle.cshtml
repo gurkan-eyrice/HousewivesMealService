@@ -1,0 +1,100 @@
+﻿@model UpdatePSingleViewModel
+
+@{
+    ViewData["Title"] = "Yemek Güncelleme";
+    Layout = "~/Areas/SalesPerson/Views/LayoutSalesPerson/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h6 class="mb-4">Yemek Güncelleme Sayfası</h6>
+
+                <form method="post" enctype="multipart/form-data">
+                    <input type="hidden" asp-for="UpdatePSingleDto.PSId" />
+
+                    <!-- Yemek İsmi -->
+                    <div class="mb-3">
+                        <label class="form-label">İsim</label>
+                        <input type="text" asp-for="UpdatePSingleDto.Name" class="form-control" placeholder="Yemek adını giriniz" required />
+                    </div>
+
+                    <!-- Açıklamalar -->
+                    <div class="mb-3">
+                        <label class="form-label">Açıklama 1</label>
+                        <textarea asp-for="UpdatePSingleDto.Description1" class="form-control" rows="4" placeholder="Açıklama giriniz"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Açıklama 2</label>
+                        <textarea asp-for="UpdatePSingleDto.Description2" class="form-control" rows="4" placeholder="Açıklama giriniz"></textarea>
+                    </div>
+
+                    <!-- Fiyat -->
+                    <div class="mb-3">
+                        <label class="form-label">Fiyat</label>
+                        <input type="number" asp-for="UpdatePSingleDto.Price" class="form-control" placeholder="Yemek fiyatını giriniz" step="0.01" min="0" required />
+                    </div>
+
+                    <label>Yemek</label>
+                    @if (ViewBag.v != null)
+                    {
+                        @Html.DropDownListFor(x => x.UpdatePSingleDto.MealId, (List<SelectListItem>)ViewBag.v, new { @class = "form-control" })
+                    }
+                    else
+                    {
+                        <p>Henüz yemek kategorisi eklenmemiş.</p>
+                    }
+                    <br />
+
+                    <!-- Mevcut Video -->
+                    <div class="mb-3">
+                        <label class="form-label">Mevcut Video</label>
+                        <br />
+                        @if (!string.IsNullOrEmpty(Model.UpdatePSingleDto.VideoUrl))
+                        {
+                            <video width="320" height="240" controls class="d-block mb-2">
+                                <source src="@Model.UpdatePSingleDto.VideoUrl" type="video/mp4">
+                                Tarayıcınız video etiketini desteklemiyor.
+                            </video>
+                        }
+                        else
+                        {
+                            <p>Henüz bir video yüklenmemiş.</p>
+                        }
+                    </div>
+
+                    <!-- Yeni Video Yükleme -->
+                    <div class="mb-3">
+                        <label class="form-label">Yeni Video Yükle</label>
+                        <input type="file" name="VideoFile" class="form-control" accept="video/*" />
+                        <input type="hidden" asp-for="UpdatePSingleDto.VideoUrl" />
+                    </div>
+
+                    <!-- Mevcut Resimler -->
+                    <div class="mb-3">
+                        <label class="form-label">Mevcut Resimler</label>
+                        <div class="d-flex flex-wrap">
+                            @foreach (var img in Model.UpdatePSingleImgDtos)
+                            {
+                                <div class="me-2 mb-2">
+                                    <img src="@img.Url" alt="Resim" width="200" height="150" class="rounded shadow-sm">
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Yeni Resimler Yükle</label>
+                        <input type="file" name="PictureImages" class="form-control" accept="image/*" multiple />
+                        <small class="text-muted">Birden fazla resim seçebilirsiniz.</small>
+                    </div>
+
+                    <!-- Güncelleme Butonu -->
+                    <button type="submit" class="btn btn-success">Yemek Güncelle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

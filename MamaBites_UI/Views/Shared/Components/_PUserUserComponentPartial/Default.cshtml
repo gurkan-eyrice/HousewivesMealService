@@ -1,0 +1,156 @@
+﻿@model List<ResultUserDto>
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h6 class="mb-4">Satıcılar</h6>
+                <input type="text" id="searchInput" class="form-control mb-3" placeholder="Kullanıcı Ara..." onkeyup="searchTable()">
+
+                <table class="table table-striped table-bordered" id="userTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">Ad ve Soyad</th>
+                            <th scope="col">İletişim Bilgileri</th>
+                            <th scope="col">Aktiflik Durumu</th>
+                            <th scope="col">Popülerlik Durumu</th>
+                            <th scope="col">Detaylar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr id="saler-@user.UserId">
+                                <td>@user.Name @user.Surname</td>
+                                <td>
+                                    Email: @user.Email <br>
+                                    Telefon: @user.PhoneNumber
+                                </td>
+                                <td>
+                                    @if (user.IsActive == true)
+                                    {
+                                        <a href="/PUser/IsActiveIsFalse/@user.UserId#saler-@user.UserId" onclick="return confirm('Pasif yapmak istediğinize emin misiniz?')" class="btn btn-outline-warning">Aktif</a>
+                                    }
+                                    @if (user.IsActive == false)
+                                    {
+                                        <a href="/PUser/IsActiveIsTrue/@user.UserId#saler-@user.UserId" onclick="return confirm('Aktif yapmak istediğinize emin misiniz?')" class="btn btn-outline-secondary">Pasif</a>
+                                    }
+                                </td>
+                                <td>
+                                    @if (user.IsPopular == true)
+                                    {
+                                        <a href="/PUser/IsPopularIsFalse/@user.UserId#saler-@user.UserId" onclick="return confirm('Pasif yapmak istediğinize emin misiniz?')" class="btn btn-outline-warning">Aktif</a>
+                                    }
+                                    @if (user.IsPopular == false)
+                                    {
+                                        <a href="/PUser/IsPopularIsTrue/@user.UserId#saler-@user.UserId" onclick="return confirm('Aktif yapmak istediğinize emin misiniz?')" class="btn btn-outline-secondary">Pasif</a>
+                                    }
+                                </td>
+                                <td>
+                                    <button class="btn btn-outline-info" onclick="toggleDetails('details-@user.UserId')">Detay</button>
+                                </td>
+                            </tr>
+
+                            <tr id="details-@user.UserId" class="d-none">
+                                <td colspan="5">
+                                    <table class="table table-sm table-hover">
+                                        <tbody>
+                                            <tr>
+                                                <th scope="row">Profil Fotoğrafı</th>
+                                                <td>
+                                                    @if (!string.IsNullOrEmpty(user.ImgUrl))
+                                                    {
+                                                        <img src="@user.ImgUrl" alt="Profil Fotoğrafı" class="img-thumbnail" style="max-width: 150px; max-height: 150px;">
+                                                    }
+                                                    else
+                                                    {
+                                                        <span>Profil fotoğrafı mevcut değil.</span>
+                                                    }
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Ad</th>
+                                                <td>@user.Name</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Soyad</th>
+                                                <td>@user.Surname</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Kullanıcı Adı</th>
+                                                <td>@user.UserName</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Doğum Tarihi</th>
+                                                <td>@user.BirthDate.ToString("dd/MM/yyyy")</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Adres</th>
+                                                <td>
+                                                    <strong>Şehir:</strong> @user.City <br>
+                                                    <strong>Bölge:</strong> @user.Region <br>
+                                                    <strong>Mahalle:</strong> @user.Neighbourhood <br>
+                                                    <strong>Sokak:</strong> @user.Street <br>
+                                                    <strong>Bina No:</strong> @user.BuildingNumber <br>
+                                                    <strong>Daire:</strong> @user.Apartment <br>
+                                                    <strong>Posta Kodu:</strong> @user.PostalCode
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Açık Adres</th>
+                                                <td>@user.Address</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Rol</th>
+                                                <td>@user.RoleName</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Oluşturulma Tarihi</th>
+                                                <td>@user.CreatedDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Son Güncelleme</th>
+                                                <td>@user.UpdatedDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Detayları açıp kapatmak için fonksiyon
+    function toggleDetails(detailId) {
+        var detailRow = document.getElementById(detailId);
+        detailRow.classList.toggle('d-none');
+    }
+</script>
+
+<script>
+    function searchTable() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("searchInput");
+        filter = input.value.toLowerCase();
+        table = document.getElementById("userTable");
+        tr = table.getElementsByTagName("tr");
+
+        for (i = 1; i < tr.length; i++) {
+            td = tr[i].getElementsByTagName("td")[0]; // Kullanıcı adını kontrol et
+            if (td) {
+                txtValue = td.textContent || td.innerText;
+                if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+</script>

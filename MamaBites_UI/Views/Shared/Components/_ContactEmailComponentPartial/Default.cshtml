@@ -1,0 +1,22 @@
+﻿<div class="col-lg-8">
+    <div class="contact-form">
+        <h5 class="mb-2">Get in touch</h5>
+        <p class="mb-4">Your email address will not be published. Required fields are marked *</p>
+        <form action="/Contact/SendEmail" method="post" class="">
+            <div class="form-grid">
+                <div class="input-field">
+                    <input type="text" name="name" id="w3lName" placeholder="Your Name"
+                           required="">
+                </div>
+                <div class="input-field">
+                    <input type="email" name="email" id="w3lSender" placeholder="Email"
+                           required="">
+                </div>
+            </div>
+            <div class="input-field mt-4">
+                <textarea name="message" id="w3lMessage" placeholder="Message"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-style mt-3">Submit</button>
+        </form>
+    </div>
+</div>

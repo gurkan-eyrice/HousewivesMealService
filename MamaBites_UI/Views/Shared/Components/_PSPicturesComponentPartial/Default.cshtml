@@ -1,0 +1,13 @@
+﻿@model List<ResultPSingleImgDto>
+
+<div class="single-post-image mb-5">
+    <div class="owl-blog owl-carousel owl-theme">
+        @foreach(var item in Model){
+            <div class="item">
+                <div class="card">
+                    <img src="@item.Url" class="img-fluid radius-image" alt="image" style="max-width: 100%; height: 400px; object-fit: cover;">
+                </div>
+            </div>
+        }
+    </div>
+</div>

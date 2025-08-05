@@ -1,0 +1,104 @@
+﻿@model GetByIdUserWithRoleIdDto
+@{
+    ViewData["Title"] = "Profilim";
+    Layout = "~/Views/Shared/_DefaultLayout.cshtml";
+}
+
+<style>
+    .profile-card {
+        max-width: 600px;
+        margin: 2rem auto;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+    }
+
+    .profile-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .profile-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #007bff;
+    }
+
+    .profile-name {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-top: 15px;
+        color: #333;
+    }
+
+    .divider {
+        margin: 20px 0;
+        border-top: 1px solid #ddd;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px 30px;
+        font-size: 0.95rem;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #444;
+    }
+
+    .info-value {
+        color: #666;
+    }
+
+    .full-width {
+        grid-column: span 2;
+    }
+
+    .btn-message {
+        display: block;
+        margin: 30px auto 0;
+        padding: 10px 25px;
+        border-radius: 30px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+        font-weight: 500;
+    }
+
+        .btn-message:hover {
+            background-color: #0056b3;
+        }
+</style>
+
+<div class="profile-card">
+    <div class="profile-header">
+        <img src="@Model.ImgUrl" alt="Profil Fotoğrafı" class="profile-photo" />
+        <h3 class="profile-name">@Model.Name @Model.Surname</h3>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="info-grid">
+        <div class="info-label">Üyelik Başlangıç</div>
+        <div class="info-value">@Model.CreatedDate.ToString("dd MMMM yyyy")</div>
+
+        <div class="info-label">Email</div>
+        <div class="info-value">@Model.Email</div>
+
+        <div class="info-label">Telefon</div>
+        <div class="info-value">@Model.PhoneNumber</div>
+
+        <div class="info-label full-width">Açıklama</div>
+        <div class="info-value full-width">@Model.Description</div>
+    </div>
+
+    <a href="@Url.Action("Index", "Chat", new { senderId = Model.UserId })" class="btn-message">
+        Mesaj Gönder
+    </a>
+</div>

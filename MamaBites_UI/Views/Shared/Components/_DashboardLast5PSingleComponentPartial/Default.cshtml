@@ -1,0 +1,167 @@
+﻿<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h6 class="mb-4">Son Eklenen Yemekler</h6>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">İsim</th>
+                                <th scope="col">Satıcı</th>
+                                <th scope="col">Açıklama</th>
+                                <th scope="col">Video Link</th>
+                                <th scope="col">Resimler</th>
+                                <th scope="col">Yemek Adı</th>
+                                <th scope="col">Sitede Gör</th>
+                                <th scope="col">Malzemeler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int count = 1;
+                            }
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <th scope="row">@count</th>
+                                    <td>@item.Name (@item.Price ₺)</td>
+                                    <td>@item.UserName</td>
+                                    <td>
+                                        <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#descModal-@item.PSId">
+                                            Detay
+                                        </button>
+                                    </td>
+                                    <div class="modal fade" id="descModal-@item.PSId" tabindex="-1">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Açıklama 1</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    @item.Description1
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Açıklama 2</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    @item.Description2
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <td>
+                                        <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#urlsModal-@item.PSId">
+                                            Görüntüle
+                                        </button>
+                                    </td>
+                                    <div class="modal fade" id="urlsModal-@item.PSId" tabindex="-1">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title"> Video</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <p><strong>Video URL:</strong> <a href="@item.VideoUrl" target="_blank">@item.VideoUrl</a></p>
+                                                    <hr>
+                                                    <p><strong>Önizleme:</strong></p>
+                                                    <video id="my-video-@item.PSId" class="video" width="467" controls>
+                                                        <source src="@item.VideoUrl" type="video/mp4">
+                                                        Tarayıcınız video etiketini desteklemiyor.
+                                                    </video>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <td>
+                                        <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#imagesModal-@item.PSId">
+                                            Resimleri Gör
+                                        </button>
+                                    </td>
+
+                                    <div class="modal fade" id="imagesModal-@item.PSId" tabindex="-1" aria-labelledby="imagesModalLabel-@item.PSId" aria-hidden="true">
+                                        <div class="modal-dialog modal-lg">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="imagesModalLabel-@item.PSId">Resimler</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body text-center">
+                                                    @if (item.Images != null && item.Images.Count > 0)
+                                                    {
+                                                        <div id="carousel-@item.PSId" class="carousel slide" data-bs-ride="carousel">
+                                                            <div class="carousel-inner">
+                                                                @for (int i = 0; i < item.Images.Count; i++)
+                                                                {
+                                                                    <div class="carousel-item @(i == 0 ? "active" : "")">
+                                                                        <img src="@item.Images[i].Url" class="d-block w-100" style="max-height: 400px; object-fit: cover;" />
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                            <button class="carousel-control-prev" type="button" data-bs-target="#carousel-@item.PSId" data-bs-slide="prev">
+                                                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                                            </button>
+                                                            <button class="carousel-control-next" type="button" data-bs-target="#carousel-@item.PSId" data-bs-slide="next">
+                                                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                                            </button>
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <p>Bu ilana ait resim bulunmamaktadır.</p>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <td>@item.MealName</td>
+                                    <td><a href="/PropertySingle/Index/@item.PSId" class="btn btn-outline-primary">Sitede Gör</a></td>
+                                    <td>
+                                        <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#amenitiesModal-@item.PSId">
+                                            Malzemeleri Gör
+                                        </button>
+                                    </td>
+                                    <div class="modal fade" id="amenitiesModal-@item.PSId" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Malzeme Listesi</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <!-- Amenity İsimlerini Listele -->
+                                                        <ul id="amenitiesList-@item.PSId" class="list-unstyled">
+                                                            @foreach (var amenity in item.Amenities)
+                                                            {
+                                                                <li class="d-flex justify-content-between align-items-center">
+                                                                    <div class="form-check">
+                                                                        <label class="form-check-label" for="amenityCheck-@amenity.AmenitiesId">
+                                                                            @amenity.AmenitiesName
+                                                                        </label>
+                                                                    </div>
+                                                                </li>
+                                                                <hr class="my-2">
+                                                            }
+                                                        </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </tr>
+                                count++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

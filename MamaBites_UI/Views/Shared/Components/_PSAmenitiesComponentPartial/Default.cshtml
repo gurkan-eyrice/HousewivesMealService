@@ -1,0 +1,11 @@
+﻿@model List<ResultPSingleAmenitiesDto>
+
+<div class="single-bg-white">
+    <h3 class="post-content-title mb-4">Malzemeler</h3>
+    <ul class="details-list">
+        @foreach(var item in Model)
+        {
+            <li><strong>@item.AmenitiesName </strong></li>
+        }
+    </ul>
+</div>

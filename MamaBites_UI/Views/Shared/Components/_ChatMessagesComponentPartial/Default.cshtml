@@ -1,0 +1,79 @@
+﻿<div class="col-xl-8 col-lg-8 col-md-8 col-sm-9 col-9">
+    <div class="selected-user">
+        <span>To: <span class="name">@ViewBag.NameSender @ViewBag.SurNameSender</span></span>
+    </div>
+    <div class="chat-container" style="max-height: 400px; overflow-y: auto; padding-right: 10px;" id="chatContainer">
+        <ul class="chat-box chatContainerScroll">
+            @if (ViewBag.NoMessages != null)
+            {
+                <li class="no-messages">
+                    <div class="chat-text">
+                        <span>@ViewBag.NoMessages</span>
+                    </div>
+                </li>
+            }
+            else
+            {
+                @foreach (var message in Model)
+                {
+                    var isCurrentUserMessage = message.SenderId == int.Parse(@ViewBag.userId);
+                    <li class="chat-@(isCurrentUserMessage ? "right" : "left")">
+                        @if (isCurrentUserMessage)
+                        {
+                            <div class="chat-avatar">
+                                <img src="@ViewBag.ImgUrlReceiver" alt="User Avatar">
+                                <div class="chat-name">@ViewBag.NameReceiver @ViewBag.SurNameReceiver</div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="chat-avatar">
+                                <img src="@ViewBag.ImgUrlSender" alt="Sender Avatar">
+                                <div class="chat-name">@ViewBag.NameSender @ViewBag.SurNameSender</div>
+                            </div>
+                        }
+                        <div class="chat-text">
+                            @message.MContent
+                        </div>
+                        <div class="chat-hour">
+                            @message.CreatedDate.ToString("HH:mm")
+                            <span class="fa fa-check-circle"></span>
+                        </div>
+                        @if (isCurrentUserMessage)
+                        {
+                            <form method="post" action="@Url.Action("DeleteMessage", "Chat")" style="display:inline;">
+                                <input type="hidden" name="id" value="@message.MessageId" />
+                                <input type="hidden" name="senderId" value="@ViewBag.senderId" />
+                                <button type="submit" class="btn btn-danger btn-sm" title="Delete Message">
+                                    <i class="fa fa-trash"></i> Sil
+                                </button>
+                            </form>
+                        }
+                    </li>
+                }
+            }
+        </ul>
+        @if (ViewBag.NoMessages == null)
+        {
+            <!-- Mesaj Gönderme Formu -->
+            <form method="post" action="@Url.Action("SendMessage", "Chat")">
+                <div class="form-group mt-3 mb-0">
+                    <textarea name="MContent" class="form-control" rows="3" placeholder="Mesajını buraya yazınız..."></textarea>
+                </div>
+                <input type="hidden" name="ReceiverId" value="@ViewBag.senderId" />
+                <input type="hidden" name="SenderId" value="@ViewBag.userId" />
+                <input type="hidden" name="CreatedDate" value="@DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss")" />
+                <input type="hidden" name="IsRead" value="false" />
+                <button type="submit" class="btn btn-info">Gönder</button>
+            </form>
+        } 
+    </div>
+</div>
+
+<script>
+    // Sayfa yüklendiğinde chat kutusunu en alta kaydırmak için
+    document.addEventListener("DOMContentLoaded", function() {
+        var chatContainer = document.getElementById("chatContainer");
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    });
+</script>

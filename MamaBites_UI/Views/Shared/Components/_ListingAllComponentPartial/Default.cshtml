@@ -1,0 +1,92 @@
+﻿@model PagedResult<ResultMealDto>
+
+<section class="w3l-breadcrumb">
+    <div class="container">
+        <ul class="breadcrumbs-custom-path">
+            <li><a href="index.html">Home</a></li>
+            <li class="active"><span class="fa fa-angle-right mx-2" aria-hidden="true"></span> Listing</li>
+        </ul>
+    </div>
+</section>
+<section class="locations-1" id="locations">
+    <div class="locations py-5">
+        <div class="container py-lg-5 py-md-4 py-2">
+            <div class="row">
+
+                @if (Model.Items != null && Model.Items.Any())
+                {
+                    @foreach (var item in Model.Items)
+                    {
+                        if(item.IsActive)
+                        {
+                            <div class="col-lg-4 col-md-6 listing-img mt-5 pt-md-2">
+                                <a href="@Url.Action("Index", "Filter", new { id = item.MealId })">
+                                    <div class="box16">
+                                        <img class="img-fluid" src="@item.Url" alt="" style="width: 100%; height: 230px; object-fit: cover; border-radius: 10px;" alt="">
+                                        <div class="box-content">
+                                            <h3 class="title">@item.Name</h3>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        }
+                    }
+                }
+                else
+                {
+                    <p>No items found.</p>
+                }
+
+            </div>
+
+            <!-- pagination -->
+            <div class="pagination-wrapper mt-5 pt-lg-3 text-center">
+                <ul class="page-pagination">
+                    @if (Model.CurrentPage > 1)
+                    {
+                        <li>
+                            <a asp-action="Index" asp-controller="Listing" asp-route-page="@(Model.CurrentPage - 1)" asp-route-pageSize="@Model.PageSize" class="btn btn-secondary">
+                                Previous
+                            </a>
+                        </li>
+                    }
+
+                    <!-- Önceki sayfalardan gösterim -->
+                    @for (int i = Math.Max(1, Model.CurrentPage - 2); i < Model.CurrentPage; i++)
+                    {
+                        <li>
+                            <a asp-action="Index" asp-controller="Listing" asp-route-page="@i" asp-route-pageSize="@Model.PageSize" class="btn btn-primary">
+                                @i
+                            </a>
+                        </li>
+                    }
+
+                    <!-- Mevcut sayfa -->
+                    <li>
+                        <a class="btn btn-primary">@Model.CurrentPage</a>
+                    </li>
+
+                    <!-- Sonraki sayfalardan gösterim -->
+                    @for (int i = Model.CurrentPage + 1; i <= Math.Min(Model.CurrentPage + 2, Model.TotalPages); i++)
+                    {
+                        <li>
+                            <a asp-action="Index" asp-controller="Listing" asp-route-page="@i" asp-route-pageSize="@Model.PageSize" class="btn btn-primary">
+                                @i
+                            </a>
+                        </li>
+                    }
+
+                    @if (Model.CurrentPage < Model.TotalPages)
+                    {
+                        <li>
+                            <a asp-action="Index" asp-controller="Listing" asp-route-page="@Math.Min(Model.CurrentPage + 1, Model.TotalPages)" asp-route-pageSize="@Model.PageSize" class="btn btn-secondary">
+                                Next
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+            <!-- //pagination -->
+        </div>
+    </div>
+</section>

@@ -1,0 +1,27 @@
+﻿@model GetByIdUserWithRoleIdDto
+
+@{
+    bool isAuthenticated = User.Identity.IsAuthenticated;
+}
+
+<div class="card shadow-sm border-0 rounded-4 p-4 bg-white">
+    <div class="text-center mb-4">
+        <img src="@Model.ImgUrl" alt="Satıcı Profil" class="rounded-circle shadow-sm" style="width: 120px; height: 120px; object-fit: cover;">
+    </div>
+    <div class="text-center">
+        <h4 class="fw-bold text-dark mb-1">@Model.Name @Model.Surname</h4>
+        <p class="text-muted fs-6 mb-2"><a href="@Url.Action("Index", "User", new { id = Model.UserId })">@Model.UserName</a></p>
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <p class="text-secondary fs-6 mb-3 px-3">@Model.Description</p>
+        }
+        <p class="text-muted fs-6 mb-3"><i class="fa fa-envelope me-2 text-primary"></i>@Model.Email</p>
+        <a href="@(
+            isAuthenticated
+            ? Url.Action("Index", "Chat", new { senderId = Model.UserId })
+            : Url.Action("Index", "Login")
+        )" class="btn btn-primary btn-lg rounded-pill px-4">
+            Mesaj Gönder
+        </a>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_DefaultLayout.cshtml";
+}
+
+<style>
+    .container {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 20px;
+    }
+
+    .sidebar {
+        width: 250px;
+        background-color: #f8f9fa; /* İhtiyaçlarınıza göre değiştirebilirsiniz */
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .content {
+        flex-grow: 1;
+        padding: 20px;
+    }
+
+</style>
+
+<div class="container">
+    <div class="sidebar">
+        @await Component.InvokeAsync("_CartLayoutSidebarComponentPartial")
+    </div>
+
+    <div class="content">
+        @RenderBody()
+    </div>
+</div>
+
+@RenderSection("Scripts", required: false)

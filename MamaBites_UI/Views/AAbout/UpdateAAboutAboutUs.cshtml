@@ -1,0 +1,73 @@
+﻿@model UpdateAboutPageAboutUsDto
+
+@{
+    ViewData["Title"] = "UpdateAAboutAboutUs";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h6 class="mb-4">Hakkımızda Düzenleme</h6>
+                <form method="post" enctype="multipart/form-data">
+                    <input type="hidden" asp-for="AboutUsId" />
+                    <label>Başlık</label>
+                    <input type="text" asp-for="Title" class="form-control" />
+                    <br />
+                    <label>Alt Başlık</label>
+                    <input type="text" asp-for="SubTitle" class="form-control" />
+                    <br />
+                    <div class="card p-3 mb-3">
+                        <label>Açıklama 1</label>
+                        <textarea asp-for="Description1" class="form-control" rows="4"></textarea>
+                    </div>
+
+                    <div class="card p-3 mb-3">
+                        <label>Açıklama 2</label>
+                        <textarea asp-for="Description2" class="form-control" rows="4"></textarea>
+                    </div>
+                    <br />
+                    <label>Mevcut Resim URL</label>
+                    <br />
+                    @if (!string.IsNullOrEmpty(Model.ImgUrl))
+                    {
+                        <input type="text" class="form-control" value="@Model.ImgUrl" readonly />
+                    }
+                    else
+                    {
+                        <p>Henüz bir resim yüklenmemiş.</p>
+                    }
+                    <br />
+                    <label>Resim Yükle</label>
+                    <input type="file" asp-for="PictureImage" class="form-control" />
+                    <br />
+                    <input type="hidden" asp-for="ImgUrl" />
+                    <br />
+                    <!-- Mevcut Video -->
+                    <label>Mevcut Video URL</label>
+                    <br />
+                    @if (!string.IsNullOrEmpty(Model.VideoUrl))
+                    {
+                        <input type="text" class="form-control" value="@Model.VideoUrl" readonly />
+                        <br />
+                    }
+                    else
+                    {
+                        <p>Henüz bir video yüklenmemiş.</p>
+                    }
+                    
+
+                    <!-- Yeni Video Yükleme -->
+                    <label>Video Yükle</label>
+                    <input type="file" name="VideoFile" class="form-control" accept="video/*" />
+                    <input type="hidden" asp-for="VideoUrl" />
+                    <br />
+                    <button class="btn btn-success">Hakkımızda Güncelle</button>
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+</div>

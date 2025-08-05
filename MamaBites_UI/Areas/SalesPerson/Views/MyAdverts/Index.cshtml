@@ -1,0 +1,291 @@
+﻿@model List<ResultPSingleWithImagesDto>
+@{
+    ViewData["Title"] = "PSingle Listesi";
+    Layout = "~/Areas/SalesPerson/Views/LayoutSalesPerson/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h6 class="mb-4">Ürün Listesi</h6>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">İsim</th>
+                                <th scope="col">Açıklama</th>
+                                <th scope="col">Video Link</th>
+                                <th scope="col">Resimler</th>
+                                <th scope="col">Yemek Adı</th>
+                                <th scope="col">Aktiflik Durumu</th>
+                                <th scope="col">Sil</th>
+                                <th scope="col">Güncelle</th>
+                                <th scope="col">Sitede Gör</th>
+                                <th scope="col">Malzemeler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int count = 1;
+                            }
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <th scope="row">@count</th>
+                                    <td>@item.Name (@item.Price ₺)</td>
+                                    <td>
+                                        <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#descModal-@item.PSId">
+                                            Detay
+                                        </button>
+                                    </td>
+                                    <div class="modal fade" id="descModal-@item.PSId" tabindex="-1">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Açıklama 1</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    @item.Description1
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Açıklama 2</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    @item.Description2
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <td>
+                                        <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#urlsModal-@item.PSId">
+                                            Görüntüle
+                                        </button>
+                                    </td>
+                                    <div class="modal fade" id="urlsModal-@item.PSId" tabindex="-1">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title"> Video</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <p><strong>Video URL:</strong> <a href="@item.VideoUrl" target="_blank">@item.VideoUrl</a></p>
+                                                    <hr>
+                                                    <p><strong>Önizleme:</strong></p>
+                                                    <video id="my-video-@item.PSId" class="video" width="467" controls>
+                                                        <source src="@item.VideoUrl" type="video/mp4">
+                                                        Tarayıcınız video etiketini desteklemiyor.
+                                                    </video>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <td>
+                                        <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#imagesModal-@item.PSId">
+                                            Resimleri Gör
+                                        </button>
+                                    </td>
+
+                                    <div class="modal fade" id="imagesModal-@item.PSId" tabindex="-1" aria-labelledby="imagesModalLabel-@item.PSId" aria-hidden="true">
+                                        <div class="modal-dialog modal-lg">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="imagesModalLabel-@item.PSId">Resimler</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body text-center">
+                                                    @if (item.Images.Any())
+                                                    {
+                                                        <div id="carousel-@item.PSId" class="carousel slide" data-bs-ride="carousel">
+                                                            <div class="carousel-inner">
+                                                                @for (int i = 0; i < item.Images.Count; i++)
+                                                                {
+                                                                    <div class="carousel-item @(i == 0 ? "active" : "")">
+                                                                        <img src="@item.Images[i].Url" class="d-block w-100" style="max-height: 400px; object-fit: cover;" />
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                            <button class="carousel-control-prev" type="button" data-bs-target="#carousel-@item.PSId" data-bs-slide="prev">
+                                                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                                            </button>
+                                                            <button class="carousel-control-next" type="button" data-bs-target="#carousel-@item.PSId" data-bs-slide="next">
+                                                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                                            </button>
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <p>Bu ilana ait resim bulunmamaktadır.</p>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <td>@item.MealName</td>
+                                    <td>
+                                        @if (item.IsActive)
+                                        {
+                                            <a href="/SalesPerson/MyAdverts/IsActiveIsFalse/@item.PSId" onclick="return confirm('Pasif yapmak istediğinize emin misiniz?')" class="btn btn-outline-warning">Aktif</a>
+                                        }
+                                        else
+                                        {
+                                            <a href="/SalesPerson/MyAdverts/IsActiveIsTrue/@item.PSId" onclick="return confirm('Aktif yapmak istediğinize emin misiniz?')" class="btn btn-outline-secondary">Pasif</a>
+                                        }
+                                    </td>
+                                    <td><a href="/SalesPerson/MyAdverts/DeletePSingle/@item.PSId" onclick="return confirm('Silmek istediğinize emin misiniz?')" class="btn btn-outline-danger">Sil</a></td>
+                                    <td><a href="/SalesPerson/MyAdverts/UpdatePSingle/@item.PSId" class="btn btn-outline-success">Güncelle</a></td>
+                                    <td><a href="/PropertySingle/Index/@item.PSId" class="btn btn-outline-primary">Sitede Gör</a></td>
+                                    <td>
+                                        <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#amenitiesModal-@item.PSId">
+                                            Malzemeleri Gör
+                                        </button>
+                                    </td>
+
+                                    <div class="modal fade" id="amenitiesModal-@item.PSId" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Malzeme Listesi</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <!-- Amenity İsimlerini Listele -->
+                                                    <form method="post" action="/SalesPerson/MyAdverts/DeleteSelectedAmenities">
+                                                        <ul id="amenitiesList-@item.PSId" class="list-unstyled">
+                                                            @foreach (var amenity in item.Amenities)
+                                                            {
+                                                                <li class="d-flex justify-content-between align-items-center">
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="checkbox" name="amenityIds" value="@amenity.AmenitiesId" id="amenityCheck-@amenity.AmenitiesId">
+                                                                        <label class="form-check-label" for="amenityCheck-@amenity.AmenitiesId">
+                                                                            @amenity.AmenitiesName
+                                                                        </label>
+                                                                    </div>
+                                                                </li>
+                                                                <hr class="my-2">
+                                                            }
+                                                        </ul>
+                                                        <button type="submit" class="btn btn-danger">Seçilenleri Sil</button>
+                                                    </form>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <!-- Malzeme Ekle Butonu -->
+                                                    <form id="addAmenityForm-@item.PSId" action="/SalesPerson/MyAdverts/GetAmenitiesByMealId/@item.MealId" method="get">
+                                                        <input type="hidden" name="MealId" value="@item.MealId" />
+                                                        <button type="button" class="btn btn-outline-info"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#addAmenityModal-@item.PSId"
+                                                                onclick="loadAmenities(@item.MealId, @item.PSId)">
+                                                            Malzeme Ekle
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal fade" id="addAmenityModal-@item.PSId" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Malzeme Ekle</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <!-- Malzeme Adı Ekleme Formu -->
+
+                                                    <form id="amenityForm-@item.PSId" action="/SalesPerson/MyAdverts/PostAmenitiesByPSId" method="post">
+                                                        <input type="hidden" name="PSId" value="@item.PSId" />
+                                                        <h4>Eklemek istediğiniz malzemeleri virgül(,) ile ayırarak kutucuğa yazabilirsiniz.</h4>
+
+                                                        <select multiple class="form-select" id="selectAmenities-@item.PSId" onchange="updateAmenityNames(@item.PSId)" style="display: block;">
+                                                            <option disabled>--Malzeme Seç--</option>
+                                                        </select>
+
+                                                        <!-- Buraya seçilen isimleri virgül ile yazacağız -->
+                                                        <textarea name="AmenityNamesString" id="amenityNamesTextarea-@item.PSId" style="min-height: 50px; resize: vertical; overflow: auto; width: 100%;"></textarea>
+
+                                                        <button type="submit" class="btn btn-outline-success">Ekle</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </tr>
+                                count++;
+                            }
+                        </tbody>
+                    </table>
+                    <a href="/SalesPerson/MyAdverts/CreatePSingle" class="btn btn-outline-info">Yeni PSingle Girişi</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function loadAmenities(mealId, psId) {
+         $.ajax({
+             url: '/SalesPerson/MyAdverts/GetAmenitiesByMealId?mealId=' + mealId,
+             type: 'GET',
+             success: function (data) {
+                 console.log(data);
+                 var selectBox = $('#selectAmenities-' + psId);
+                 selectBox.empty();
+                 selectBox.append('<option disabled selected>--Malzeme Seç--</option>');
+
+                 if (data.length === 0) {
+                     selectBox.append('<option disabled>Malzeme bulunamadı</option>');
+                 } else {
+                     data.forEach(function (amenity) {
+                         selectBox.append('<option value="' + amenity.id + '">' + amenity.name + '</option>');
+                     });
+                 }
+             },
+             error: function () {
+                 alert('Malzemeler yüklenirken hata oluştu.');
+             }
+         });
+     }
+
+        function updateAmenityNames(psId) {
+        var selectBox = document.getElementById("selectAmenities-" + psId);
+        var textarea = document.getElementById("amenityNamesTextarea-" + psId);
+
+        // Seçilen ve disabled olmayan option'ları al
+        var selectedNames = Array.from(selectBox.selectedOptions)
+            .filter(option => !option.disabled)
+            .map(option => option.text);
+
+        textarea.value = selectedNames.join(',');
+        console.log("Gönderilecek malzeme isimleri:", textarea.value);
+    }
+
+            // Delegated event binding for dynamically loaded options
+    document.addEventListener('mousedown', function (e) {
+        const option = e.target;
+        const select = option.parentElement;
+
+        // Sadece select[multiple] içindeki option'lara uygula
+        if (option.tagName === 'OPTION' && select && select.multiple) {
+            e.preventDefault();
+            option.selected = !option.selected;
+
+            // Scrolling issue fix
+            const scroll = select.scrollTop;
+            setTimeout(() => {
+                select.scrollTop = scroll;
+            }, 0);
+
+            // Seçim değiştiği için onchange tetikle
+            select.dispatchEvent(new Event('change'));
+        }
+    });
+</script>

@@ -1,0 +1,119 @@
+﻿@model List<ResultOrderWithDealerNameDto>
+@{
+    ViewData["Title"] = "Onay Bekleyen Siparişler";
+    Layout = "~/Views/Cart/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Onay Bekleyen Siparişler</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Yemek Adı</th>
+                                    <th scope="col">Yemek Kodu</th>
+                                    <th scope="col">Detay</th>
+                                    <th scope="col">Satıcı Adı</th>
+                                    <th scope="col">Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    int count = 1;
+                                }
+                                @foreach (var item in Model)
+                                {
+                                    <tr id="order-@item.OrderId" data-created-date="@item.CreatedDate.ToString("o")">
+                                        <td>@count</td>
+                                        <td>@item.PSingleName</td>
+                                        <td>@item.OrderCode</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-info" onclick="toggleDetails('details-@item.OrderId')">
+                                                <i class="bi bi-info-circle"></i> Bilgi
+                                            </button>
+                                        </td>
+                                        <td>@item.DealerFirstName @item.DealerLastName</td>
+                                        <td>
+                                            <span class="badge bg-warning text-dark">Onay Bekliyor</span><br />
+                                            <small><span id="timer-@item.OrderId">Süre hesaplanıyor...</span></small>
+                                        </td>
+                                    </tr>
+                                    <tr id="details-@item.OrderId" class="d-none bg-light">
+                                        <td colspan="6" class="p-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mb-2">
+                                                    <strong>📅 Tarih:</strong> @item.Date.ToString("dd/MM/yyyy")
+                                                </div>
+                                                <div class="col-md-3 mb-2">
+                                                    <strong>⏰ Saat:</strong> @item.Time.ToString(@"hh\:mm")
+                                                </div>
+                                                <div class="col-md-3 mb-2">
+                                                    <strong>📍 Şube:</strong> @item.DistrictName
+                                                </div>
+                                                <div class="col-md-3 mb-2">
+                                                    <strong>💰 Fiyat:</strong> @item.PSinglePrice ₺
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    count++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function toggleDetails(id) {
+            const row = document.getElementById(id);
+            row.classList.toggle("d-none");
+        }
+                document.addEventListener("DOMContentLoaded", function () {
+            var timers = document.querySelectorAll("[id^='order-']");
+
+            timers.forEach(function (timerRow) {
+                var createdDateString = timerRow.getAttribute("data-created-date");
+                if (!createdDateString) return;
+
+                var createdDate = new Date(createdDateString);
+
+                // Türkiye saati farkını ekle (UTC+3)
+                createdDate.setHours(createdDate.getHours() + 3);
+
+                var orderId = timerRow.id.replace('order-', '');
+                var timerElement = document.getElementById("timer-" + orderId);
+
+                function updateTimer() {
+                    var now = new Date();
+                    var diffInSeconds = 180 - Math.floor((now.getTime() - createdDate.getTime()) / 1000);
+
+                    if (diffInSeconds > 0) {
+                        var minutes = Math.floor(diffInSeconds / 60);
+                        var seconds = diffInSeconds % 60;
+                        if (seconds < 10) seconds = "0" + seconds;
+                        timerElement.textContent = minutes + ":" + seconds;
+                    } else {
+                        timerElement.textContent = "Süre doldu!";
+                        clearInterval(intervalId);
+                    }
+                }
+
+                updateTimer();
+                var intervalId = setInterval(updateTimer, 1000);
+            });
+        });
+
+    </script>
+}

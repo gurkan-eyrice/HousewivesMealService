@@ -1,0 +1,54 @@
+﻿@model List<ResultMessageSenderInfoDto>
+
+<div class="col-xl-4 col-lg-4 col-md-4 col-sm-3 col-3">
+    <div class="users-container">
+        <div class="chat-search-box">
+            <div class="input-group">
+                <input id="searchBox" class="form-control" placeholder="Search" type="text">
+                <div class="input-group-btn">
+                    <button type="button" class="btn btn-info">
+                        <i class="fa fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <ul class="users" id="userList">
+            @foreach (var message in Model)
+            {
+                <li class="person" data-name="@message.Name" data-surname="@message.Surname">
+                    <a href="@Url.Action("Index", "Chat", new { senderId = message.SenderId })">
+                        <div class="user">
+                            <img src="@message.ImgUrl" alt="Retail Admin">
+                        </div>
+                        <p class="name-time">
+                            <span class="name">@message.Name @message.Surname</span>
+                            <span class="time">@message.CreatedDate</span>
+                        </p>
+                    </a>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
+
+<script>
+    // Arama işlemi
+    document.getElementById("searchBox").addEventListener("keyup", function() {
+        var searchValue = this.value.toLowerCase();
+        var usersList = document.getElementById("userList").getElementsByTagName("li");
+
+        // Kullanıcıları filtrele
+        for (var i = 0; i < usersList.length; i++) {
+            var userItem = usersList[i];
+            var name = userItem.getAttribute("data-name").toLowerCase();
+            var surname = userItem.getAttribute("data-surname").toLowerCase();
+
+            // Eğer arama değeri ad veya soyadın herhangi bir parçasına uyuyorsa, o kullanıcıyı göster
+            if (name.includes(searchValue) || surname.includes(searchValue)) {
+                userItem.style.display = "";
+            } else {
+                userItem.style.display = "none";
+            }
+        }
+    });
+</script>

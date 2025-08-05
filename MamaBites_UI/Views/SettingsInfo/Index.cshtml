@@ -1,0 +1,267 @@
+﻿@model SettingsInfoViewModel
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Settings/Index.cshtml";
+}
+
+<div class="tab-pane fade show active" id="account-info" style="padding-left: 10px;">
+    <h5 class="mb-3 fw-bold">Info</h5>
+    <form id="infoForm" method="post" asp-action="UpdateInfo" enctype="multipart/form-data">
+        <input type="hidden" asp-for="User.UserId" />
+        <input type="hidden" asp-for="User.CreatedDate" />
+        <input type="hidden" asp-for="User.IsActive" />
+        <input type="hidden" asp-for="User.IsPopular" />
+        <input type="hidden" asp-for="User.Role" />
+        <input type="hidden" asp-for="User.PasswordHash" />
+        <input type="hidden" asp-for="User.IsConfirm" />
+        <input type="hidden" asp-for="User.ConfirmCode" />
+        <input type="hidden" asp-for="User.UserName" />
+        <input type="hidden" asp-for="User.Email" />
+        <input type="hidden" asp-for="User.PhoneNumber" />
+        
+        <div class="card-body media align-items-center">
+            <img src="@Model.User.ImgUrl" alt="" class="d-block ui-w-80">
+            <div class="media-body ml-4">
+                <label class="btn btn-outline-primary">
+                    Upload new photo
+                    <input type="file" asp-for="User.PictureImage" class="form-control" />
+                    <br />
+                    <input type="hidden" asp-for="User.ImgUrl" />
+                <div class="text-light small mt-1">Sadece JPG, WEB or PNG.</div>
+            </div>
+        </div>
+        <hr class="border-light m-0">
+
+        <div class="d-flex mb-3">
+            <div class="form-floating me-2 w-50">
+                <label for="floatingName">İsim</label>
+                <input type="text" asp-for="User.Name" class="form-control" id="floatingName" placeholder="İsim" required />
+            </div>
+            <div class="form-floating w-50">
+                <label for="floatingSurname">Soy İsim</label>
+                <input type="text" asp-for="User.Surname" class="form-control" id="floatingSurname" placeholder="Soy İsim" required />
+            </div>
+        </div>
+
+        <div class="d-flex mb-3">
+            <!-- Şehir Dropdown -->
+            <div class="form-floating me-2 w-33">
+                <label for="floatingCity">Şehir</label>
+                <select class="form-select" id="floatingCity" asp-for="User.City" name="CityKey">
+                    <option value="" disabled selected>@Model.User.City</option>
+                    @foreach (var city in Model.Cities)
+                    {
+                        <option value="@city.sehir_key" data-name="@city.sehir_title">@city.sehir_title</option>
+                    }
+                </select>
+                <input type="hidden" asp-for="User.City" id="hiddenCity" />
+            </div>
+
+            <!-- İlçe Dropdown -->
+            <div class="form-floating me-2 w-33" style="padding-left: 10px;">
+                <label for="floatingRegion">İlçe</label>
+                <select class="form-select" id="floatingRegion" asp-for="User.Region" name="RegionKey">
+                    <option value="" disabled selected>@Model.User.Region</option>
+                </select>
+                <input type="hidden" asp-for="User.Region" id="hiddenRegion" />
+            </div>
+
+            <!-- Mahalle Dropdown -->
+            <div class="form-floating me-2 w-33" style="padding-left: 10px;">
+                <label for="floatingNeighbourhood">Mahalle</label>
+                <select class="form-select" id="floatingNeighbourhood">
+                    <option value="" disabled selected>@Model.User.Neighbourhood</option>
+                </select>
+                <input type="hidden" asp-for="User.Neighbourhood" id="hiddenNeighbourhood" />
+            </div>
+        </div>
+
+        <div class="d-flex mb-3">
+            <div class="form-floating me-2 w-25">
+                <input type="text" class="form-control" id="floatingPostalCode" asp-for="User.PostalCode" placeholder="Postal Code" required />
+                <label for="floatingPostalCode">Posta Kodu</label>
+            </div>
+            <div class="form-floating me-2 w-25">
+                <input type="text" class="form-control" id="floatingStreet" asp-for="User.Street" placeholder="Street" required />
+                <label for="floatingStreet">Cadde</label>
+            </div>
+            <div class="form-floating me-2 w-25">
+                <input type="text" class="form-control" id="floatingBuildingNumber" asp-for="User.BuildingNumber" placeholder="Building Number" required />
+                <label for="floatingBuildingNumber">Bina No</label>
+            </div>
+            <div class="form-floating w-25">
+                <input type="text" class="form-control" id="floatingApartment" asp-for="User.Apartment" placeholder="Apartment" required />
+                <label for="floatingApartment">Daire</label>
+            </div>
+        </div>
+
+        <div class="form-floating mb-3">
+            <label for="floatingAddress">Açık Adres</label>
+            <input type="text" class="form-control" id="floatingAddress" asp-for="User.Address" placeholder="Address" required />
+        </div>
+
+        <div class="form-floating mb-3">
+            <label for="floatingBirthDate">Doğum Tarihi</label>
+            <input type="date" class="form-control" id="floatingBirthDate" asp-for="User.BirthDate" placeholder="Date of Birth" required />
+        </div>
+
+        <div class="form-floating mb-3">
+            <label for="floatingDescription">Açıklama</label>
+            <textarea class="form-control" id="floatingDescription" asp-for="User.Description" placeholder="Description" style="height: 100px"></textarea>
+        </div>
+
+        <div class="card-footer text-right">
+            <button type="submit" class="btn btn-primary">Değişiklikleri Kaydet</button>
+        </div>
+    </form>
+</div>
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="successModalLabel">Değişiklikler Yapıldı</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Bilgileriniz başarıyla güncellenmiştir.</p>
+            </div>
+            <div class="modal-footer">
+                <!-- Burada yönlendirmeyi yapmak için bir form kullanalım -->
+                <form action="/SettingsInfo/Index" method="get">
+                    <button type="submit" class="btn btn-secondary">Kapat</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+                                                document.addEventListener("DOMContentLoaded", function () {
+        var citySelect = document.getElementById('floatingCity');
+        var regionSelect = document.getElementById('floatingRegion');
+        var neighbourhoodSelect = document.getElementById('floatingNeighbourhood');
+
+        // Gizli inputlar
+        var hiddenCity = document.getElementById('hiddenCity');
+        var hiddenRegion = document.getElementById('hiddenRegion');
+        var hiddenNeighbourhood = document.getElementById('hiddenNeighbourhood');
+
+        // Şehir değiştiğinde ilçe ve mahalleleri temizle
+        citySelect.addEventListener('change', function () {
+            var cityKey = this.value;
+            var cityName = this.options[this.selectedIndex].textContent;
+
+            regionSelect.innerHTML = '<option value="" disabled selected>İlçe Seçiniz</option>';
+            neighbourhoodSelect.innerHTML = '<option value="" disabled selected>Mahalle Seçiniz</option>';
+
+            hiddenCity.value = cityName;
+
+            if (!cityKey) return;
+
+            fetch(`https://localhost:7103/api/GetLocation/turkey-districts?cityKey=${cityKey}`)
+                .then(response => response.json())
+                .then(data => {
+                    data.forEach(function (region) {
+                        var option = document.createElement('option');
+                        option.value = region.ilce_key;
+                        option.textContent = region.ilce_title;
+                        regionSelect.appendChild(option);
+                    });
+                })
+                .catch(error => console.error('Error fetching regions:', error));
+        });
+
+        // İlçe değiştiğinde mahalleleri getir
+        regionSelect.addEventListener('change', function () {
+            var regionKey = this.value;
+            var regionName = this.options[this.selectedIndex].textContent;
+
+            neighbourhoodSelect.innerHTML = '<option value="" disabled selected>Mahalle Seçiniz</option>';
+            hiddenRegion.value = regionName;
+
+            if (!regionKey) return;
+
+            fetch(`https://localhost:7103/api/GetLocation/turkey-neighbourhoods?districtKey=${regionKey}`)
+                .then(response => response.json())
+                .then(data => {
+                    data.forEach(function (neighbourhood) {
+                        var option = document.createElement('option');
+                        option.value = neighbourhood.mahalle_key;
+                        option.textContent = neighbourhood.mahalle_title;
+                        option.setAttribute("data-name", neighbourhood.mahalle_title); // Mahalle ismini option'a ekle
+                        neighbourhoodSelect.appendChild(option);
+                    });
+                })
+                .catch(error => console.error('Error fetching neighbourhoods:', error));
+        });
+
+        // Mahalle değiştiğinde doğru değeri gizli input'a aktar
+        neighbourhoodSelect.addEventListener('change', function () {
+            var selectedOption = neighbourhoodSelect.options[neighbourhoodSelect.selectedIndex];
+
+            if (selectedOption) {
+                hiddenNeighbourhood.value = selectedOption.getAttribute("data-name"); // Mahalle ismini ata
+            }
+        });
+    });
+
+         document.addEventListener("DOMContentLoaded", function() {
+        var form = document.getElementById("infoForm");
+        var initialFormData = new FormData(form); // Formun başlangıçtaki verilerini al
+
+        // Formun herhangi bir elemanında değişiklik yapılırsa, değiştiğini kaydet
+        form.addEventListener("input", function() {
+            var currentFormData = new FormData(form);
+
+            // Başlangıç verisi ile mevcut veriyi karşılaştır
+            if (!formDataEqual(initialFormData, currentFormData)) {
+                form.dataset.modified = "true"; // Formda değişiklik yapıldığını işaretle
+            } else {
+                form.dataset.modified = "false"; // Değişiklik yapılmadıysa, işareti kaldır
+            }
+        });
+
+        // Form submit olayı
+        form.addEventListener("submit", function(event) {
+            // Eğer formda değişiklik yapılmadıysa submit engellenir
+            if (form.dataset.modified !== "true") {
+                event.preventDefault();
+                alert("Lütfen herhangi bir değişiklik yapınız.");
+            } else {
+                event.preventDefault();  // Formun normal submit işlemini engelle
+
+                var formData = new FormData(this);  // Form verilerini al
+                fetch('/SettingsInfo/UpdateInfo', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())  // JSON yanıtını al
+                .then(data => {
+                    if (data.success) {
+                        // E-posta gönderimi başarılıysa modal'ı aç
+                        var myModal = new bootstrap.Modal(document.getElementById('successModal'));
+                        myModal.show();
+                    } else {
+                        // Hata mesajı göster
+                        alert(data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert("Bir Sorun Oluştu");
+                });
+            }
+        });
+
+        // Başlangıçtaki form verilerini karşılaştıran fonksiyon
+        function formDataEqual(formData1, formData2) {
+            for (let [key, value] of formData1.entries()) {
+                if (value !== formData2.get(key)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+    });
+
+</script>

@@ -1,0 +1,35 @@
+﻿@model List<ResultAboutPageTotalNumbersDto>
+
+<section class="w3l-stats py-5" id="stats">
+    <div class="gallery-inner container py-lg-5 py-md-4 py-2">
+        <div class="row stats-con">
+
+            @foreach(var item in Model)
+            {
+                if(item.IsActive)
+                {
+                    <div class="col-md-3 col-6 stats_info counter_grid1">
+                        <p class="counter">@FormatNumber(item.Number1)</p>
+                        <span class="plus">+</span><br>
+                        <h3>@item.Name1</h3>
+                    </div>
+                }
+            }
+            
+        </div>
+    </div>
+</section>
+
+@functions {
+    public static string FormatNumber(long number)
+    {
+        if (number >= 1_000_000_000)
+            return (number / 1_000_000_000.0).ToString("0.##") + "B";
+        else if (number >= 1_000_000)
+            return (number / 1_000_000.0).ToString("0.##") + "M";
+        else if (number >= 1_000)
+            return (number / 1_000.0).ToString("0.##") + "K";
+        else
+            return number.ToString("N0");
+    }
+}

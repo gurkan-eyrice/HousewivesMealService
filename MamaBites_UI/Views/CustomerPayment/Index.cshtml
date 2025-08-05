@@ -1,0 +1,89 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Cart/Index.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-center">
+        <div style="width: 600px; margin-left: 20px; margin-top: -30px;">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5>💳 Kart Bilgileri ile Ödeme</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-action="CompletePayment" id="paymentForm">
+                        <input type="hidden" name="orderId" value="@ViewBag.OrderId" />
+
+                        <div class="mb-3">
+                            <label class="form-label">Kart Üzerindeki İsim</label>
+                            <input type="text" class="form-control" name="cardName" placeholder="Ad Soyad" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Kart Numarası</label>
+                            <input type="text" class="form-control" name="cardNumber" id="cardNumber" placeholder="0000 0000 0000 0000" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Son Kullanma Tarihi</label>
+                                <input type="text" class="form-control" name="expiry" id="expiry" placeholder="AA/YY" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">CVV</label>
+                                <input type="text" class="form-control" name="cvv" id="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 py-2">💰 Ödemeyi Tamamla</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('paymentForm').addEventListener('submit', function (event) {
+        const cardNumber = document.getElementById('cardNumber').value.replace(/\s+/g, ''); // Kart numarasındaki boşlukları temizler
+        const expiry = document.getElementById('expiry').value;
+        const cvv = document.getElementById('cvv').value;
+
+        let isValid = true;
+        let errorMsg = '';
+
+        // Kart numarası kontrolü (16 haneli, sadece rakam)
+        if (cardNumber.length !== 16 || !/^\d{16}$/.test(cardNumber)) {
+            isValid = false;
+            errorMsg += '- Kart numarası geçerli olmalı ve 16 haneli olmalı.\n';
+        }
+
+        // Son kullanma tarihi kontrolü (AA/YY formatı, geçerli tarih)
+        const expiryRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+        if (!expiryRegex.test(expiry)) {
+            isValid = false;
+            errorMsg += '- Son kullanma tarihi geçerli formatta olmalı (AA/YY).\n';
+        } else {
+            // Son kullanma tarihinin geçerliliğini kontrol et
+            const [month, year] = expiry.split('/');
+            const expiryDate = new Date(`20${year}`, month - 1);
+            const currentDate = new Date();
+            if (expiryDate < currentDate) {
+                isValid = false;
+                errorMsg += '- Son kullanma tarihi geçmiş olamaz.\n';
+            }
+        }
+
+        // CVV kontrolü (3 veya 4 haneli, sadece rakam)
+        if (cvv.length < 3 || cvv.length > 4 || !/^\d+$/.test(cvv)) {
+            isValid = false;
+            errorMsg += '- CVV 3 veya 4 haneli olmalı ve sadece rakam içermelidir.\n';
+        }
+
+        // Hata varsa formu gönderme
+        if (!isValid) {
+            event.preventDefault(); // Formu gönderme
+            alert(errorMsg); // Hata mesajını göster
+        }
+    });
+</script>

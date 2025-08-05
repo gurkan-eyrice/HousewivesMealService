@@ -1,0 +1,78 @@
+﻿@model List<ResultWhoWeAreDto>
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h6 class="mb-4">Biz Kimiz Düzenleme</h6>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Başlık</th>
+                                <th scope="col">Alt Başlık</th>
+                                <th scope="col">Açıklama 1</th>
+                                <th scope="col">Açıklama 2</th>
+                                <th scope="col">ResimUrl</th>
+                                <th scope="col">Güncelle</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <th scope="row">@item.WhoWeAreId</th>
+                                    <td>@item.Title</td>
+                                    <td>@item.Subtitle</td>
+                                    <td>
+                                        <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#descModal-@item.WhoWeAreId">
+                                            Detay
+                                        </button>
+                                    </td>
+
+                                    <td>
+                                        <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#descModal2-@item.WhoWeAreId">
+                                            Detay
+                                        </button>
+                                    </td>
+
+                                    <!-- Modal Penceresi -->
+                                    <div class="modal fade" id="descModal-@item.WhoWeAreId" tabindex="-1">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Açıklama 1</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    @item.Description1
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="modal fade" id="descModal2-@item.WhoWeAreId" tabindex="-1">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Açıklama 2</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    @item.Description2
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <td>@item.ImgUrl</td>
+                                    <td><a href="/WhoWeAre/UpdateWhoWeAreWhoWeAre/@item.WhoWeAreId" class="btn btn-outline-success">Güncelle</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

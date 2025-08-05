@@ -1,0 +1,90 @@
+﻿@model List<ResultOrderWithDealerNameDto>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Cart/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="card shadow border-0">
+                <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-list-check me-2"></i> Aktif Siparişler</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Yemek Adı</th>
+                                    <th>Yemek Kodu</th>
+                                    <th>Satıcı Adı</th>
+                                    <th>Durum</th>
+                                    <th>Detay</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    int count = 1;
+                                }
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@count</td>
+                                        <td>@item.PSingleName</td>
+                                        <td>@item.OrderCode</td>
+                                        <td>@item.DealerFirstName @item.DealerLastName</td>
+                                        <td>
+                                            @if (item.IsReceived)
+                                            {
+                                                <span class="badge bg-success">Şubede</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning text-dark">Hazırlanıyor</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-outline-secondary btn-sm" onclick="toggleDetails('details-@item.OrderId')">
+                                                <i class="bi bi-eye"></i> Gör
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr id="details-@item.OrderId" class="d-none bg-light">
+                                        <td colspan="5" class="p-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mb-2">
+                                                    <strong>📅 Tarih:</strong> @item.Date.ToString("dd/MM/yyyy")
+                                                </div>
+                                                <div class="col-md-3 mb-2">
+                                                    <strong>⏰ Saat:</strong> @item.Time.ToString(@"hh\:mm")
+                                                </div>
+                                                <div class="col-md-3 mb-2">
+                                                    <strong>📍 Şube:</strong> @item.DistrictName
+                                                </div>
+                                                <div class="col-md-3 mb-2">
+                                                    <strong>💰 Fiyat:</strong> @item.PSinglePrice ₺
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    count++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function toggleDetails(id) {
+            const row = document.getElementById(id);
+            row.classList.toggle("d-none");
+        }
+    </script>
+}

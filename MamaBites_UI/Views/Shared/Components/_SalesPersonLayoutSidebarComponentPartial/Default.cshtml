@@ -1,0 +1,33 @@
+﻿@model GetByIdUserWithRoleIdDto
+
+<div class="sidebar pe-4 pb-3">
+    <nav class="navbar bg-light navbar-light">
+        <a href="index.html" class="navbar-brand mx-4 mb-3">
+            <h3 class="text-primary">MamaBites</h3>
+        </a>
+        <div class="d-flex align-items-center ms-4 mb-4">
+            <div class="position-relative">
+                <img class="rounded-circle" src="@Model.ImgUrl" alt="" style="width: 40px; height: 40px;">
+                <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
+            </div>
+            <div class="ms-3">
+                <h6 class="mb-0">Kullanıcı Paneli</h6>
+                <span>@Model.Name @Model.Surname</span>
+            </div>
+        </div>
+        <div class="navbar-nav w-100">
+            <a href="/Default/Index" class="nav-item nav-link"><i class="fa fa-chart-bar me-2"></i>Siteye Git</a>
+            <a href="/SalesPerson/MyAdverts" class="nav-item nav-link"><i class="fa fa-th me-2"></i>İlanlarım</a>
+            <a href="/SalesPerson/MyOrdersActive" class="nav-item nav-link"><i class="fa fa-bolt me-2"></i>Aktif Siparişler(@ViewBag.ActiveOrderCount)</a>
+            <a href="/SalesPerson/MyOrdersWaiter" class="nav-item nav-link"><i class="fa fa-inbox me-2"></i>Gelen Siparişler(@ViewBag.PendingOrderCount)</a>
+            <a href="/SalesPerson/MyOrdersPaymentWaiter" class="nav-item nav-link"><i class="fa fa-hourglass-half me-2"></i>Ücret Bekleniyor(@ViewBag.PaymentWaiterCount)</a>
+            <a href="/SalesPerson/MyOrdersDelivered" class="nav-item nav-link"><i class="fa fa-clock me-2"></i>Geçmiş Siparişler</a>
+            <form action="/Login/Logout" method="post" style="display: inline;">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="nav-item nav-link btn btn-link" style="padding-left: 22px; border: none; background: none;">
+                    <i class="fa fa-times me-2"></i>Çıkış Yap
+                </button>
+            </form>
+        </div>
+    </nav>
+</div>

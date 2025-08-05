@@ -1,0 +1,35 @@
+﻿@model List<ResultToDoListDto>
+
+
+<div class="col-sm-12 col-md-10 col-xl-8">
+    <div class="h-100 bg-light rounded p-4">
+
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h6 class="mb-0">Yapılacaklar Listesi</h6>
+        </div>
+
+        <form method="post" asp-controller="DashBoard" asp-action="AddToDoList">
+            <div class="d-flex mb-2">
+                <textarea class="form-control bg-transparent" name="Description" placeholder="Görev girin" rows="3" style="resize:none;" maxlength="200" oninput="if(this.value.length > 200) this.value = this.value.slice(0, 200);"></textarea>
+                <button type="submit" class="btn btn-primary ms-2">Ekle</button>
+            </div>
+        </form>
+
+        <form method="post" asp-controller="DashBoard" asp-action="DeleteToDoLists">
+            @foreach (var item in Model)
+            {
+                <div class="d-flex align-items-center border-bottom py-2">
+                    <div style="flex: 0 0 30px;">
+                        <input class="form-check-input" type="checkbox" name="selectedIds" value="@item.ToDoListId" />
+                    </div>
+                    <span style="display:block; white-space:normal; word-break:break-word;">
+                        @item.Description
+                    </span>
+                </div>
+            }
+            <div class="mt-3 text-end">
+                <button type="submit" class="btn btn-danger">Seçilenleri Sil</button>
+            </div>
+        </form>
+    </div>
+</div>

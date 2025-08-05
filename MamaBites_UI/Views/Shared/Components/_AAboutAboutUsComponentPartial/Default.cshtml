@@ -1,0 +1,106 @@
+﻿@model List<ResultAboutPageAboutUsDto>
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h6 class="mb-4">Biz Kimiz Düzenleme</h6>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Başlık</th>
+                                <th scope="col">Alt Başlık</th>
+                                <th scope="col">Açıklama 1</th>
+                                <th scope="col">Açıklama 2</th>
+                                <th scope="col">Urls</th>
+                                <th scope="col">Güncelle</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <th scope="row">@item.AboutUsId</th>
+                                    <td>@item.Title</td>
+                                    <td>@item.SubTitle</td>
+                                    <td>
+                                        <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#descModal-@item.AboutUsId">
+                                            Detay
+                                        </button>
+                                    </td>
+
+                                    <td>
+                                        <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#descModal2-@item.AboutUsId">
+                                            Detay
+                                        </button>
+                                    </td>
+
+                                    <!-- Modal Penceresi -->
+                                    <div class="modal fade" id="descModal-@item.AboutUsId" tabindex="-1">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Açıklama 1</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    @item.Description1
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="modal fade" id="descModal2-@item.AboutUsId" tabindex="-1">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Açıklama 2</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    @item.Description2
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- URLs için Buton -->
+                                    <td>
+                                        <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#urlsModal-@item.AboutUsId">
+                                            Görüntüle
+                                        </button>
+                                    </td>
+
+                                    <!-- URLs Modal -->
+                                    <div class="modal fade" id="urlsModal-@item.AboutUsId" tabindex="-1">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Görseller ve Videolar</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <p><strong>Resim URL:</strong> <a href="@item.ImgUrl" target="_blank">@item.ImgUrl</a></p>
+                                                    <p><strong>Video URL:</strong> <a href="@item.VideoUrl" target="_blank">@item.VideoUrl</a></p>
+                                                    <hr>
+                                                    <p><strong>Önizleme:</strong></p>
+                                                    <img src="@item.ImgUrl" class="img-fluid mb-2" alt="Resim Önizleme">
+                                                    <video id="my-video-@item.AboutUsId" class="video" width="467" controls>
+                                                        <source src="@item.VideoUrl" type="video/mp4">
+                                                        Tarayıcınız video etiketini desteklemiyor.
+                                                    </video>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <td><a href="/AAbout/UpdateAAboutAboutUs/@item.AboutUsId" class="btn btn-outline-success">Güncelle</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

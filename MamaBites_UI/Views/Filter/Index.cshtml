@@ -1,0 +1,19 @@
+﻿@model GetByIdMealDto
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_DefaultLayout.cshtml";
+}
+
+<section class="container my-5">
+    <div class="row">
+
+        @await Component.InvokeAsync("_FilterPageFilterComponentPartial", new { id = Model.MealId })
+
+        @await Component.InvokeAsync("_FilterPageAllMealsComponentPartial", new
+            {
+                id = Model.MealId,
+                page = ViewData["CurrentPage"] ?? 1
+            })
+
+    </div>
+</section>

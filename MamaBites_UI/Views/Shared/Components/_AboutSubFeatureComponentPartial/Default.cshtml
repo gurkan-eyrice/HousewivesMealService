@@ -1,0 +1,18 @@
+﻿@model List<ResultAboutPageSubFeatureDto>
+
+<div class="grids-area-hny main-cont-wthree-fea row mt-5 pt-lg-5 pt-5">
+    @foreach(var item in Model)
+    {
+        if(item.IsActive)
+        {
+            <div class="col-lg-4 col-md-6 grids-feature mt-lg-0 mt-4" style="margin-bottom:20px;">
+                <div class="area-box">
+                    <span class="@item.Icon"></span>
+                    <h4><a href="#feature" class="title-head">@item.Title</a></h4>
+                    <p>@item.Description</p>
+                </div>
+            </div>
+        }
+    }
+    
+</div>

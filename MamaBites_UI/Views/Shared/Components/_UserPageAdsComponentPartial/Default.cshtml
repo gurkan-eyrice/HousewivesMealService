@@ -1,0 +1,40 @@
+﻿@model MamaBites_UI.Dtos.PSingleDtos.PaginationResult<ResultPSingleWithImagesDto>
+
+<section class="listings-container" id="new-locations">
+    <div class="locations py-5">
+        <div class="container py-lg-5 py-md-4 py-2">
+            <div class="row">
+                @foreach (var item in Model.Items)
+                {
+                    <div class="col-lg-4 col-md-6 listing-img mt-5 pt-md-2">
+                        <a href="@Url.Action("Index", "PropertySingle", new { id = item.PSId })">
+                            <div class="box16">
+                                <img class="img-fluid" src="@((item.Images?.FirstOrDefault()?.Url ?? "~/starter/assets/images/p8.jpg"))" alt="@item.Name">
+                                <div class="box-content">
+                                    <h3 style="color:white;" class="title">$29,00,000</h3>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+                <!-- Diğer konut listeleri burada devam ediyor -->
+            </div>
+
+            <!-- pagination -->
+            <div class="pagination">
+                @if (Model.HasPreviousPage)
+                {
+                    <a href="@Url.Action("Index", "User", new { id = ViewData["UserId"],  page = Model.CurrentPage - 1 })">Önceki</a>
+                }
+
+                <span>Sayfa @Model.CurrentPage / @Model.TotalPages</span>
+
+                @if (Model.HasNextPage)
+                {
+                    <a href="@Url.Action("Index", "User", new { id = ViewData["UserId"],  page = Model.CurrentPage + 1 })">Sonraki</a>
+                }
+            </div>
+            <!-- //pagination -->
+        </div>
+    </div>
+</section>

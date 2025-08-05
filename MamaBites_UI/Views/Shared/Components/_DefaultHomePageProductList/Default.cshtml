@@ -1,0 +1,31 @@
+﻿@model List<ResultMealDto>
+
+<section class="locations-1" id="locations">
+    <div class="locations py-5">
+        <div class="container py-lg-5 py-md-4 py-2">
+            <div class="heading text-center mx-auto">
+                <h6 class="title-small">@ViewBag.titlee</h6>
+                <h3 class="title-big">@ViewBag.subTitle</h3>
+            </div>
+            <div class="row pt-md-5 pt-4">
+
+                @foreach(var item in Model)
+                {
+                    if(item.IsPopular && item.IsActive)
+                    {
+                        <div class="col-lg-4 col-md-6 mt-4 pt-md-2">
+                            <a href="@Url.Action("Index", "Filter", new { id = item.MealId })">
+                                <div class="box16">
+                                    <img class="img-fluid" src="@item.Url" alt="" style="width: 100%; height: 230px; object-fit: cover; border-radius: 10px;">
+                                    <div class="box-content">
+                                        <h3 class="title">@item.Name</h3>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</section>

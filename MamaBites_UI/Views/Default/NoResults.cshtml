@@ -1,0 +1,82 @@
+﻿
+@{
+    ViewData["Title"] = "NoResults";
+    Layout = "~/Views/Shared/_DefaultLayout.cshtml";
+}
+
+<section class="no-results-section">
+    <div class="container text-center">
+        <div class="no-results-message">
+            <h2 class="no-results-title">Üzgünüz!</h2>
+            <p class="no-results-text">Aradığınız yemek bulunamadı. Lütfen farklı bir arama yapmayı deneyin.</p>
+
+            <div class="search-again">
+                <a href="/Default/Index" class="btn btn-primary">Yeniden Ara</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .no-results-section {
+        padding: 60px 0;
+        background-color: #f9f9f9;
+    }
+
+    .no-results-message {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border-radius: 8px;
+        padding: 40px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .no-results-title {
+        font-size: 30px;
+        font-weight: bold;
+        color: #d9534f;
+    }
+
+    .no-results-text {
+        font-size: 18px;
+        color: #777;
+        margin-top: 10px;
+    }
+
+    .suggestion-text {
+        margin-top: 30px;
+        font-size: 16px;
+        color: #333;
+    }
+
+    .popular-meals {
+        list-style-type: none;
+        padding: 0;
+        margin-top: 10px;
+    }
+
+        .popular-meals li {
+            font-size: 18px;
+            color: #007bff;
+            margin-bottom: 5px;
+        }
+
+    .search-again {
+        margin-top: 40px;
+    }
+
+        .search-again .btn {
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+            .search-again .btn:hover {
+                background-color: #0056b3;
+            }
+</style>

@@ -1,0 +1,79 @@
+﻿<div class="comments-section">
+    <div class="rating-comments">
+        <div class="rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <!-- Yıldızlar -->
+            <span class="total-stars">5</span>
+            <a href="#yorumlar" class="comment-count">●150+ Yorum</a> <!-- Yorum sayısı -->
+        </div>
+    </div>
+
+    <h3>Yorumlar</h3>
+    <div id="comment-list">
+        <!-- Örnek Yorum 1 -->
+        <div class="comment">
+            <div class="comment-header">
+                <p class="stars">★★★★☆</p>
+                <p><strong>Ali Vural</strong> <span class="date">2025-01-09</span></p>
+            </div>
+            <img src="~/starter/assets/images/l5.jpg" alt="Profil Fotoğrafı" class="profile-photo">
+            <div class="comment-photos">
+                <!-- Fotoğraflar buraya eklenecek -->
+                <img src="~/starter/assets/images/l5.jpg" alt="Kullanıcı Fotoğrafı 1" class="comment-photo">
+                <img src="~/starter/assets/images/l5.jpg" alt="Kullanıcı Fotoğrafı 2" class="comment-photo">
+            </div>
+            <p class="comment-text">Gerçekten harika bir sistem! Kullanımı çok kolay ve etkili.</p>
+            <div class="pad-ver">
+                <div class="btn-group">
+                    <a class="btn btn-sm btn-default btn-hover-success" href="#"><i class="fa fa-thumbs-up"></i>10</a>
+                    <a class="btn btn-sm btn-default btn-hover-danger" href="#"><i class="fa fa-thumbs-down"></i>10</a>
+                </div>
+                <a class="btn btn-sm btn-default btn-hover-primary" href="#">Comment</a>
+            </div>
+        </div>
+
+        <!-- Örnek Yorum 2 -->
+        <div class="comment">
+            <div class="comment-header">
+                <p class="stars">★★★★★</p>
+                <p><strong>Zeynep Çelik</strong> <span class="date">2025-01-09</span></p>
+            </div>
+            <img src="~/starter/assets/images/l5.jpg" alt="Profil Fotoğrafı" class="profile-photo">
+            <div class="comment-photos">
+                <!-- Fotoğraflar buraya eklenecek -->
+                <img src="~/starter/assets/images/l5.jpg" alt="Kullanıcı Fotoğrafı 1" class="comment-photo">
+                <img src="~/starter/assets/images/l5.jpg" alt="Kullanıcı Fotoğrafı 2" class="comment-photo">
+            </div>
+            <p class="comment-text">Çok memnun kaldım. Kesinlikle tavsiye ederim!</p>
+            <div class="pad-ver">
+                <div class="btn-group">
+                    <a class="btn btn-sm btn-default btn-hover-success" href="#"><i class="fa fa-thumbs-up"></i>10</a>
+                    <a class="btn btn-sm btn-default btn-hover-danger" href="#"><i class="fa fa-thumbs-down"></i>10</a>
+                </div>
+                <a class="btn btn-sm btn-default btn-hover-primary" href="#">Comment</a>
+            </div>
+        </div>
+
+        <div class="more-comments">
+            <a href="/comments/all" class="btn btn-primary more-comments-btn">Daha Fazla</a>
+        </div>
+
+    </div>
+
+    <form id="comment-form" class="comment-form">
+        <h4>Yorum Yap</h4>
+        <div class="rating">
+            <span class="star" data-value="5">&#9733;</span>
+            <span class="star" data-value="4">&#9733;</span>
+            <span class="star" data-value="3">&#9733;</span>
+            <span class="star" data-value="2">&#9733;</span>
+            <span class="star" data-value="1">&#9733;</span>
+        </div>
+        <textarea id="comment-text" rows="4" placeholder="Yorumunuzu yazın..." required></textarea>
+        <div class="form-group">
+            <label for="comment-photo">Fotoğraf Yükle</label>
+            <input type="file" id="comment-photo" name="comment-photo[]" accept="image/jpeg, image/png, image/gif" multiple />
+            <div id="photo-preview" style="margin-top: 10px;"></div>
+        </div>
+        <button type="submit">Gönder</button>
+    </form>
+</div>

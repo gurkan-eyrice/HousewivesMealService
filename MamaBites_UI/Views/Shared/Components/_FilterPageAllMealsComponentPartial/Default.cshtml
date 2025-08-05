@@ -1,0 +1,61 @@
+﻿@model MamaBites_UI.Dtos.PSingleDtos.PaginationResult<ResultPSingleWithUserCityDto>
+
+<div class="col-lg-8">
+    <div class="locations py-lg-0 py-md-4 py-2">
+        <div class="container-fluid">
+            <div class="row">
+                @foreach (var item in Model.Items)
+                {
+                    <div class="col-lg-4 col-md-6 col-sm-12 listing-img mt-5 pt-md-4">
+                        <a href="@Url.Action("Index", "PropertySingle", new { id = item.PSId })">
+                            <div class="box16">
+                                <img class="img-fluid" src="@((item.Images?.FirstOrDefault()?.Url ?? "~/starter/assets/images/p8.jpg"))" alt="@item.Name" style="height:180px; width:300px;">
+                                <div class="box-content">
+                                    <h3 class="title" style="color:white; margin-left:-70px;">@item.Price ₺</h3>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="listing-details blog-details align-self" style="width: 100%; height: auto;">
+                            <h4 class="user_title agent">
+                                <a href="@Url.Action("Index", "PropertySingle", new { id = item.PSId })">@item.Name</a>
+                            </h4>
+                            <p class="user_position">@item.City</p>
+                            <div class="author align-items-center mt-4">
+                                <a href="#img" class="comment-img">
+                                    <img src="@item.ImgUrl" alt="" class="img-fluid" style="width: 60px; height: 60px; border-radius: 50%;">
+                                </a>
+                                <ul class="blog-meta">
+                                    <li>
+                                        <a href="#url">@item.UserName</a>
+                                    </li>
+                                    <li class="meta-item blog-lesson">
+                                        <span class="meta-value">
+                                            @(item.Description1?.Length > 30 ? item.Description1.Substring(0, 30) + "..." : item.Description1)
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- pagination -->
+            <div class="pagination">
+                @if (Model.HasPreviousPage)
+                {
+                    <a href="@Url.Action("Index", "Filter", new { id = ViewData["MealId"], page = Model.CurrentPage - 1 })">Önceki</a>
+                }
+
+                <span>Sayfa @Model.CurrentPage / @Model.TotalPages</span>
+
+                @if (Model.HasNextPage)
+                {
+                    <a href="@Url.Action("Index", "Filter", new { id = ViewData["MealId"], page = Model.CurrentPage + 1 })">Sonraki</a>
+                }
+            </div>
+
+            <!-- //pagination -->
+        </div>
+    </div>
+</div>

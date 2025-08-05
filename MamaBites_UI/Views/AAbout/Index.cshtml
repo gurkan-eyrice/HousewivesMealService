@@ -1,0 +1,15 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+@await Component.InvokeAsync("_AAboutAboutUsComponentPartial")
+
+@await Component.InvokeAsync("_AAboutSubFeatureComponentPartial")
+
+@await Component.InvokeAsync("_AAboutWhyUsComponentPartial")
+
+@await Component.InvokeAsync("_AAboutWhyUsSubFeatureComponentPartial")
+
+@await Component.InvokeAsync("_AAboutTotalNumbersComponentPartial")

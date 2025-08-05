@@ -1,0 +1,6 @@
+@MamaBites_HostAddress = http://localhost:5159
+
+GET {{MamaBites_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

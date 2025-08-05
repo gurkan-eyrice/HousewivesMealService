@@ -1,0 +1,157 @@
+﻿@model List<ResultMealWithAmenitiesDto>
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                @if (TempData["ErrorMessageAmenities"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @TempData["ErrorMessageAmenities"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                <h6 class="mb-4">Yemek Düzenleme</h6>
+                <input type="text" id="searchInput" class="form-control mb-3" placeholder="Yemek Ara..." onkeyup="searchTable()">
+                <div class="table-responsive" style="max-height: 400px; overflow-y: auto; border: 0px solid #ccc;">
+                    <table class="table table-bordered" id="mealTable" style="position: sticky; top: 0; z-index: 2;">
+                        <thead style="background-color: #dfeffd; color: #0056b3;">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Yemek Adı</th>
+                                <th scope="col">Resim Url</th>
+                                <th scope="col">Sil</th>
+                                <th scope="col">Güncelle</th>
+                                <th scope="col">Aktiflik Durumu</th>
+                                <th scope="col">Popülerlik Durumu</th>
+                                <th scope="col">Malzemeler</th>
+                            </tr>
+                        </thead>
+                        <tbody class="result-box">
+                            @{
+                                int index = 1; // 1'den başlayacak sıra numarası
+                            }
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td scope="row">@index</td>
+                                    <td class="meal-name">@item.Name</td>
+                                    <td>@item.Url</td>
+                                    <td><a href="/HomeSearch/DeleteHomeSearchMeal/@item.MealId#mealTable" onclick="return confirm('Silmek istediğinize emin misiniz?')" class="btn btn-outline-danger">Sil</a></td>
+                                    <td><a href="/HomeSearch/UpdateHomeSearchMeal/@item.MealId#mealTable" class="btn btn-outline-success">Güncelle</a></td>
+                                    <td>
+                                        @if (item.IsActive == true)
+                                        {
+                                            <a href="/HomeSearch/IsActiveIsFalse/@item.MealId#mealTable" onclick="return confirm('Pasif yapmak istediğinize emin misiniz?')" class="btn btn-outline-warning">Aktif</a>
+                                        }
+                                        @if (item.IsActive == false)
+                                        {
+                                            <a href="/HomeSearch/IsActiveIsTrue/@item.MealId#mealTable" onclick="return confirm('Aktif yapmak istediğinize emin misiniz?')" class="btn btn-outline-secondary">Pasif</a>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (item.IsPopular == true)
+                                        {
+                                            <a href="/HomeSearch/IsPopularIsFalse/@item.MealId#mealTable" onclick="return confirm('Pasif yapmak istediğinize emin misiniz?')" class="btn btn-outline-warning">Aktif</a>
+                                        }
+                                        @if (item.IsPopular == false)
+                                        {
+                                            <a href="/HomeSearch/IsPopularIsTrue/@item.MealId#mealTable" onclick="return confirm('Aktif yapmak istediğinize emin misiniz?')" class="btn btn-outline-secondary">Pasif</a>
+                                        }
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#amenitiesModal-@item.MealId">
+                                            Malzemeleri Gör
+                                        </button>
+                                    </td>
+                                    <div class="modal fade" id="amenitiesModal-@item.MealId" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Malzeme Listesi</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <!-- Amenity İsimlerini Listele -->
+                                                    <form method="post" action="/HomeSearch/DeleteSelectedAmenities">
+                                                        <ul id="amenitiesList-@item.MealId" class="list-unstyled">
+                                                            @foreach (var amenity in item.AmenitiesSub)
+                                                            {
+                                                                <li class="d-flex justify-content-between align-items-center">
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="checkbox" name="amenityIds" value="@amenity.AmenitiesSubId" id="amenityCheck-@amenity.AmenitiesSubId">
+                                                                        <label class="form-check-label" for="amenityCheck-@amenity.AmenitiesSubId">
+                                                                            @amenity.AmenitiesSubName
+                                                                        </label>
+                                                                    </div>
+                                                                </li>
+                                                                <hr class="my-2">
+                                                            }
+                                                        </ul>
+                                                        <button type="submit" class="btn btn-danger">Seçilenleri Sil</button>
+                                                    </form>
+                                                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addAmenitiesModal-@item.MealId">
+                                                        Malzeme Ekle
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal fade" id="addAmenitiesModal-@item.MealId" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <form method="post" action="/HomeSearch/AddAmenities#meal-@item.MealId">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title">Yeni Malzemeler Ekle</h5>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <input type="hidden" name="MealId" value="@item.MealId" />
+                                                        <div class="mb-3">
+                                                            <label for="amenitiesInput-@item.MealId" class="form-label">Malzemeler (virgül ile ayırın)</label>
+                                                            <input type="text" name="AmenitiesString" class="form-control" id="amenitiesInput-@item.MealId" placeholder="Örn: soğan, domates, peynir" autocomplete="off">
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="submit" class="btn btn-primary">Ekle</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </tr>
+                                index++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <a href="/HomeSearch/CreateHomeSearchMeal" class="btn btn-outline-info">Yeni Yemek Girişi</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function searchTable() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("searchInput");
+        filter = input.value.toLowerCase();
+        table = document.getElementById("mealTable");
+        tr = table.getElementsByTagName("tr");
+
+        for (i = 1; i < tr.length; i++) { // Başlık satırını atlıyoruz
+            td = tr[i].getElementsByClassName("meal-name")[0]; // "Yemek Adı" sütununu al
+            if (td) {
+                txtValue = td.textContent || td.innerText;
+                if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+</script>
+
+
+

@@ -1,0 +1,262 @@
+﻿@model List<ResultAmenitiesSubDto>
+
+<div class="col-lg-4 mb-4">
+    <div class="card shadow p-4" style="border-radius: 12px;">
+        <h2 class="text-center mb-4">Malzeme Filtreleme</h2>
+
+        <form id="filter-form" action="/Filter/ApplyFilter" method="POST">
+            <input type="hidden" name="id" value="@ViewData["MealId"]" />
+
+            <!-- Eklemek İstenen Malzeme -->
+            <div class="mb-4 position-relative">
+                <label for="add-ingredient" class="form-label fw-bold">Eklemek istediğiniz malzemeyi giriniz</label>
+                <ul id="added-ingredients" class="list-unstyled mb-2"></ul>
+                <input type="text" id="add-ingredient" class="form-control" placeholder="Örn: Domates" autocomplete="off">
+                <div class="result-box position-absolute bg-white border rounded mt-1 p-2 w-100 shadow-sm"
+                     style="display: none; max-height: 200px; overflow-y: auto; z-index: 10;"></div>
+            </div>
+
+            <!-- Çıkarmak İstenen Malzeme -->
+            <div class="mb-4 position-relative">
+                <label for="remove-ingredient" class="form-label fw-bold">Çıkarmak istediğiniz malzemeyi giriniz</label>
+                <ul id="removed-ingredients" class="list-unstyled mb-2"></ul>
+                <input type="text" id="remove-ingredient" class="form-control" placeholder="Örn: Soğan" autocomplete="off">
+                <div class="result-box position-absolute bg-white border rounded mt-1 p-2 w-100 shadow-sm"
+                     style="display: none; max-height: 200px; overflow-y: auto; z-index: 10;"></div>
+            </div>
+
+            <input type="hidden" id="added-ingredients-hidden" name="addedIngredients" />
+            <input type="hidden" id="removed-ingredients-hidden" name="removedIngredients" />
+
+            <!-- Fiyat Aralığı -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label for="minPrice" class="form-label fw-bold">Minimum Fiyat</label>
+                    <input type="number" name="minPrice" class="form-control" placeholder="Örn: 50">
+                </div>
+                <div class="col-md-6">
+                    <label for="maxPrice" class="form-label fw-bold">Maksimum Fiyat</label>
+                    <input type="number" name="maxPrice" class="form-control" placeholder="Örn: 150">
+                </div>
+            </div>
+
+            <!-- Şehir Arama -->
+            <div class="mb-4">
+                <label for="city" class="form-label fw-bold">Şehir</label>
+                <input type="text" id="city" name="city" class="form-control" placeholder="Örn: İstanbul">
+            </div>
+
+            <!-- Filtre Butonu -->
+            <div class="text-center">
+                <div class="d-flex justify-content-center" style="gap: 10px;">
+                    <button type="submit" class="btn btn-success px-4 py-2">
+                        Filtrele
+                    </button>
+
+                    <a href="/Filter/ClearFilter/@ViewData["MealId"]" class="btn btn-danger px-4 py-2">
+                        Filtreyi Kaldır
+                    </a>
+                </div>
+            </div>
+
+
+
+        </form>
+    </div>
+</div>
+
+<script>
+                        let availableKeywords = [];
+
+    const resultsBoxAdd = document.querySelector("#add-ingredient + .result-box");
+    const resultsBoxRemove = document.querySelector("#remove-ingredient + .result-box");
+    const inputAdd = document.getElementById("add-ingredient");
+    const inputRemove = document.getElementById("remove-ingredient");
+    const addedIngredientsList = document.querySelector("#added-ingredients"); // Listeyi görüntülemek için bir element ekliyoruz
+    const removedIngredientsList = document.querySelector("#removed-ingredients"); // Çıkarılacak malzemeler listesi
+
+    const mealId = @ViewData["MealId"];
+    console.log(mealId);
+
+    fetch('https://localhost:7103/api/AmenitiesSub/GetAmenitiesSubWithMealId?id=' + mealId)
+        .then(response => response.json())
+        .then(data => {
+            console.log(data); // API'den gelen veriyi kontrol et
+            availableKeywords = data.map(item => item.amenitiesSubName); // amenitiesSubName kullanarak veriyi alıyoruz
+        })
+        .catch(error => console.log('API hatası:', error));
+
+    let selectedIndexAdd = -1;
+    let selectedIndexRemove = -1;
+
+    inputAdd.addEventListener("keyup", function (event) {
+        let input = inputAdd.value.trim();
+        let result = [];
+
+        if (input.length) {
+            result = availableKeywords.filter((keyword) => keyword.toLowerCase().includes(input.toLowerCase()));
+        }
+
+        display(result, resultsBoxAdd);
+
+        if (!result.length) {
+            resultsBoxAdd.style.display = "none";
+        }
+
+        handleKeyNavigation(event, result, resultsBoxAdd, inputAdd, selectedIndexAdd, function (index) {
+            selectedIndexAdd = index;
+        });
+    });
+
+    inputRemove.addEventListener("keyup", function (event) {
+        let input = inputRemove.value.trim();
+        let result = [];
+
+        if (input.length) {
+            result = availableKeywords.filter((keyword) => keyword.toLowerCase().includes(input.toLowerCase()));
+        }
+
+        display(result, resultsBoxRemove);
+
+        if (!result.length) {
+            resultsBoxRemove.style.display = "none";
+        }
+
+        handleKeyNavigation(event, result, resultsBoxRemove, inputRemove, selectedIndexRemove, function (index) {
+            selectedIndexRemove = index;
+        });
+    });
+
+    // Malzeme ekleme işlevi
+    function addIngredientToList(ingredient, list) {
+        if (!list.innerHTML.includes(ingredient)) {
+            // Listeye ekleme işlemi
+            const li = document.createElement("li");
+            li.textContent = ingredient;
+            list.appendChild(li);
+        }
+    }
+
+        function addIngredientToList(ingredient, list) {
+        if (![...list.children].some(li => li.textContent.includes(ingredient))) {
+            // Listeye ekleme işlemi
+            const li = document.createElement("li");
+            li.style.display = "flex";
+            li.style.justifyContent = "space-between";
+            li.style.alignItems = "center";
+            li.style.padding = "5px";
+            li.style.border = "1px solid #ccc";
+            li.style.borderRadius = "5px";
+            li.style.marginBottom = "5px";
+            li.style.backgroundColor = "#fff";
+
+            // Malzeme adı
+            const span = document.createElement("span");
+            span.textContent = ingredient;
+
+            // Çarpı butonu
+            const removeBtn = document.createElement("button");
+            removeBtn.textContent = "×";
+            removeBtn.style.marginLeft = "10px";
+            removeBtn.style.padding = "2px 8px";
+            removeBtn.style.color = "black";
+            removeBtn.style.border = "none";
+            removeBtn.style.borderRadius = "50%";
+            removeBtn.style.cursor = "pointer";
+            removeBtn.style.fontSize = "16px";
+
+            // Çarpı butonuna tıklanınca öğeyi sil
+            removeBtn.addEventListener("click", function () {
+                list.removeChild(li);
+            });
+
+            // Elemanları listeye ekle
+            li.appendChild(span);
+            li.appendChild(removeBtn);
+            list.appendChild(li);
+        }
+    }
+
+    // Seçilen öğeyi tıklama ile eklemek
+    function setupClickListeners(resultsBox, result, list) {
+        const listItems = resultsBox.querySelectorAll("li");
+        listItems.forEach((item, index) => {
+            item.addEventListener("click", function () {
+                addIngredientToList(result[index], list);
+                resultsBox.style.display = "none"; // Seçim yapıldıktan sonra kutuyu kapat
+            });
+        });
+    }
+
+    function display(result, resultsBox) {
+        resultsBox.innerHTML = "";
+
+        if (result.length === 0) {
+            resultsBox.style.display = "none";
+            return;
+        }
+
+        let ul = document.createElement("ul");
+        result.forEach((item, index) => {
+            let li = document.createElement("li");
+            li.textContent = item;
+            ul.appendChild(li);
+        });
+
+        resultsBox.appendChild(ul);
+        resultsBox.style.display = "block";
+
+        // Liste öğelerine tıklama işlevi ekleyelim
+        setupClickListeners(resultsBox, result, resultsBox === resultsBoxAdd ? addedIngredientsList : removedIngredientsList);
+    }
+
+    function handleKeyNavigation(event, result, resultsBox, inputElement, selectedIndex, setIndex) {
+        if (event.key === "ArrowDown") {
+            selectedIndex = (selectedIndex + 1) % result.length;
+            setIndex(selectedIndex);
+            highlightSelected(resultsBox);
+        } else if (event.key === "ArrowUp") {
+            selectedIndex = (selectedIndex - 1 + result.length) % result.length;
+            setIndex(selectedIndex);
+            highlightSelected(resultsBox);
+        } else if (event.key === "Enter" && selectedIndex > -1) {
+            inputElement.value = result[selectedIndex];
+            resultsBox.style.display = "none";
+        } else if (event.key === "Escape") {
+            resultsBox.style.display = "none";
+        }
+    }
+
+    function highlightSelected(resultsBox) {
+        let items = resultsBox.querySelectorAll("li");
+        items.forEach((item, index) => {
+            item.classList.toggle("highlight", index === selectedIndex);
+        });
+    }
+
+    // Sayfada boş bir yere tıklandığında öneri kutusunu kapat
+    document.addEventListener("click", function (event) {
+        if (!inputAdd.contains(event.target) && !resultsBoxAdd.contains(event.target) && !inputRemove.contains(event.target) && !resultsBoxRemove.contains(event.target)) {
+            resultsBoxAdd.style.display = "none";
+            resultsBoxRemove.style.display = "none";
+        }
+    });
+
+                                        document.querySelector("#filter-form").addEventListener("submit", function (event) {
+        event.preventDefault(); // Sayfanın yenilenmesini engelle
+
+        // Eklenen malzemeleri al
+        let addedIngredients = [...document.querySelectorAll("#added-ingredients li span")]
+            .map(span => span.textContent);
+
+        let removedIngredients = [...document.querySelectorAll("#removed-ingredients li span")]
+            .map(span => span.textContent);
+
+        // Verileri virgülle birleştirerek gizli inputlara aktar
+        document.querySelector("#added-ingredients-hidden").value = addedIngredients.join(',');
+        document.querySelector("#removed-ingredients-hidden").value = removedIngredients.join(',');
+
+        // Formu gönder
+        this.submit();
+    });
+</script>

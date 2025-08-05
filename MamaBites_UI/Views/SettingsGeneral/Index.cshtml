@@ -1,0 +1,189 @@
+﻿@model UpdateUserDto
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Settings/Index.cshtml";
+}
+
+<form id="saveChangesForm" method="post" asp-action="UpdateUser">
+    <input type="hidden" asp-for="UserId" />
+    <input type="hidden" asp-for="BirthDate" />
+    <input type="hidden" asp-for="City" />
+    <input type="hidden" asp-for="Region" />
+    <input type="hidden" asp-for="PostalCode" />
+    <input type="hidden" asp-for="Neighbourhood" />
+    <input type="hidden" asp-for="Street" />
+    <input type="hidden" asp-for="BuildingNumber" />
+    <input type="hidden" asp-for="Apartment" />
+    <input type="hidden" asp-for="Address" />
+    <input type="hidden" asp-for="Description" />
+    <input type="hidden" asp-for="CreatedDate" />
+    <input type="hidden" asp-for="IsActive" />
+    <input type="hidden" asp-for="IsPopular" />
+    <input type="hidden" asp-for="Role" />
+    <input type="hidden" asp-for="PasswordHash" />
+    <input type="hidden" asp-for="IsConfirm" />
+    <input type="hidden" asp-for="ConfirmCode" />
+    <input type="hidden" asp-for="Name" />
+    <input type="hidden" asp-for="Surname" />
+    <input type="hidden" asp-for="ImgUrl" />
+
+    <div class="tab-pane fade active show" id="account-general">
+        
+
+        <div class="card-body">
+            <div class="form-group">
+                <label class="form-label">Kullanıcı Adı</label>
+                <input type="text" asp-for="UserName" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">E-mail</label>
+                <input type="email" asp-for="Email" class="form-control" />
+            </div>
+            <div class="form-floating mb-3">
+                <label for="floatingPhone">Phone Number (+90)</label>
+                <input type="text" class="form-control" id="floatingPhone" asp-for="PhoneNumber"
+                       placeholder="1234567890" required pattern="^\+90\d{10}$" maxlength="13" oninput="validatePhoneNumber(this)" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Güncelle</button>
+        </div>
+    </div>
+</form>
+<div class="modal fade" id="saveChangesModal" tabindex="-1" aria-labelledby="saveChangesModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="saveChangesModalLabel">Confirm Your Email</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>A confirmation code has been sent to your email. Please enter the code below to complete your registration.</p>
+                <form id="confirmCodeForm" action="/SettingsGeneral/ConfirmCode" method="POST">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingCode" name="Code" placeholder="Enter your confirmation code" required />
+                        <label for="floatingCode">Confirmation Code</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary py-3 w-100 mb-4">Confirm Code</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="successModalLabel">Değişiklikler Yapıldı</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Bilgileriniz başarıyla güncellenmiştir.</p>
+            </div>
+            <div class="modal-footer">
+                <!-- Burada yönlendirmeyi yapmak için bir form kullanalım -->
+                <form action="/SettingsGeneral/Index" method="get">
+                    <button type="submit" class="btn btn-secondary">Kapat</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+            var phoneInput = document.getElementById('floatingPhone');
+
+            // Sayfa yüklendiğinde başına +90 ekleyelim (eğer yoksa)
+            if (phoneInput && !phoneInput.value.startsWith('+90')) {
+                phoneInput.value = '+90' + phoneInput.value.replace(/^(\+90)?/, ''); // Başta +90 yoksa ekle
+            }
+
+            // Kullanıcı sadece sayılar girebilsin ve 10 haneli olmalı
+            phoneInput.addEventListener('input', function () {
+                var currentValue = phoneInput.value;
+
+                // Başta +90 yoksa, otomatik olarak ekleyelim
+                if (!currentValue.startsWith('+90')) {
+                    phoneInput.value = '+90' + currentValue.replace(/^(\+90)?/, ''); // Başta +90 yoksa ekle
+                }
+
+                // Sadece sayıları alalım, +90'ı silmemek için
+                phoneInput.value = phoneInput.value.replace(/[^\d+]/g, ''); // Sayı ve + karakteri dışında her şeyi sil
+
+                // +90'ı başa ekleyelim
+                if (!phoneInput.value.startsWith('+90')) {
+                    phoneInput.value = '+90' + phoneInput.value.replace(/^\+90/, ''); // +90'ı koru
+                }
+
+                // 10 rakamdan fazla yazılmasın
+                if (phoneInput.value.length > 13) {
+                    phoneInput.value = phoneInput.value.slice(0, 13); // Toplamda +90 ve 10 rakam olacak şekilde sınırla
+                }
+            });
+
+            // Form gönderilmeden önce +90'ı kontrol edelim
+            var form = document.querySelector('form');
+            form.addEventListener('submit', function () {
+                var phoneNumber = phoneInput.value;
+                if (phoneNumber && !phoneNumber.startsWith('+90')) {
+                    phoneInput.value = '+90' + phoneNumber.replace(/^\+/, ''); // Başına +90 ekle
+                }
+            });
+        });
+
+             document.getElementById("saveChangesForm").addEventListener("submit", function(event) {
+        event.preventDefault();  // Formun normal submit işlemini engelle
+
+        var formData = new FormData(this);  // Form verilerini al
+        fetch('/SettingsGeneral/UpdateUser', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())  // JSON yanıtını al
+        .then(data => {
+            if (data.success) {
+                // Başarı mesajı ve modal açma
+                var myModal = new bootstrap.Modal(document.getElementById('saveChangesModal'));
+                myModal.show();
+            } else {
+                // Hata mesajlarını uygun şekilde göster
+                if (typeof data.message === "string") {
+                    alert(data.message); // Tek bir mesaj varsa direkt göster
+                } else if (Array.isArray(data.message)) {
+                    alert(data.message.join("\n")); // Mesajlar listesi varsa satır satır göster
+                } else {
+                    alert("Bilinmeyen bir hata oluştu.");
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert("Bir hata oluştu, lütfen tekrar deneyin.");
+        });
+    });
+               
+    document.getElementById("confirmCodeForm").addEventListener("submit", function(event) {
+        event.preventDefault();  // Formun normal submit işlemini engelle
+
+        var formData = new FormData(this);  // Form verilerini al
+        fetch('/SettingsGeneral/ConfirmCode', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())  // JSON yanıtını al
+        .then(data => {
+            if (data.success) {
+                // E-posta gönderimi başarılıysa modal'ı aç
+                var myModal = new bootstrap.Modal(document.getElementById('successModal'));
+                myModal.show();
+            } else {
+                // Hata mesajı göster
+                alert(data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert("Bir hata oluştu.");
+        });
+    });
+                </script>

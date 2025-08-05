@@ -1,0 +1,41 @@
+﻿@model GetByIdUserWithRoleIdDto
+
+<div class="profile-container">
+    <!-- Profil Başlığı -->
+    <div class="profile-header">
+        <img src="@Model.ImgUrl" alt="Profil Fotoğrafı" class="profile-photo">
+        <h3>@Model.Name @Model.Surname</h3>
+    </div>
+    <hr class="divider">
+
+    <!-- Üyelik Bilgileri -->
+    <div class="membership-info">
+        <p><strong>Üyelik Başlangıç Tarihi:</strong> @Model.CreatedDate</p>
+        <p class="description">
+            @Model.Description
+        </p>
+    </div>
+    <hr class="divider">
+
+    <!-- İletişim Bilgileri -->
+    <div class="details">
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Telefon:</strong> @Model.PhoneNumber</p>
+    </div>
+
+    <!-- Mesaj Gönder Butonu -->
+    <div class="text-center mt-3">
+        @if(User.Identity.IsAuthenticated)
+        {
+            <a href="@Url.Action("Index", "Chat", new { senderId = Model.UserId })" class="btn btn-primary">
+                Mesaj Gönder
+            </a>
+        }
+        else
+        {
+            <a href="@Url.Action("Index", "Login")" class="btn btn-primary">
+                Mesaj Gönder
+            </a>
+        }
+    </div>
+</div>

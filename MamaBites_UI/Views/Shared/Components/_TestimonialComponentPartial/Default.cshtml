@@ -1,0 +1,97 @@
+﻿@model List<ResultTestimonialDto>
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h6 class="mb-4">Müşteri Yorumları</h6>
+                <input type="text" id="searchInput" class="form-control mb-3" placeholder="Müşteri Ara..." onkeyup="searchTable()">
+                <div class="table-responsive" style="max-height: 400px; overflow-y: auto; border: 0px solid #ccc;">
+                    <table class="table table-bordered" id="testimonialTable" style="position: sticky; top: 0; z-index: 2;">
+                        <thead style="background-color: #dfeffd; color: #0056b3;">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Müşteri Adı</th>
+                                <th scope="col">Müşteri Mesleği</th>
+                                <th scope="col">Açıklaması</th>
+                                <th scope="col">Sil</th>
+                                <th scope="col">Güncelle</th>
+                                <th scope="col">Aktiflik Durumu</th>
+                            </tr>
+                        </thead>
+                        <tbody class="result-box">
+                            @{
+                                int index = 1; // 1'den başlayacak sıra numarası
+                            }
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td scope="row">@index</td>
+                                    <td class="testimonial-name">@item.Name</td>
+                                    <td>@item.Occupation</td>
+                                    <td>
+                                        <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#descModal-@item.TId">
+                                            Detay
+                                        </button>
+                                    </td>
+                                    <div class="modal fade" id="descModal-@item.TId" tabindex="-1">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Açıklama</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    @item.Description
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <td><a href="/Testimonial/DeleteTestimonial/@item.TId#testimonialTable" onclick="return confirm('Silmek istediğinize emin misiniz?')" class="btn btn-outline-danger">Sil</a></td>
+                                    <td><a href="/Testimonial/UpdateTestimonial/@item.TId#testimonialTable" class="btn btn-outline-success">Güncelle</a></td>
+                                    <td>
+                                        @if (item.IsActive == true)
+                                        {
+                                            <a href="/Testimonial/IsActiveIsFalseTestimonial/@item.TId#testimonialTable" onclick="return confirm('Pasif yapmak istediğinize emin misiniz?')" class="btn btn-outline-warning">Aktif</a>
+                                        }
+                                        @if (item.IsActive == false)
+                                        {
+                                            <a href="/Testimonial/IsActiveIsTrueTestimonial/@item.TId#testimonialTable" onclick="return confirm('Aktif yapmak istediğinize emin misiniz?')" class="btn btn-outline-secondary">Pasif</a>
+                                        }
+                                    </td>
+                                </tr>
+                                index++; // Her satırda index'i 1 artır
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <a href="/Testimonial/CreateTestimonial" class="btn btn-outline-info">Yeni Müşteri Girişi</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function searchTable() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("searchInput");
+        filter = input.value.toLowerCase();
+        table = document.getElementById("testimonialTable");
+        tr = table.getElementsByTagName("tr");
+
+        for (i = 1; i < tr.length; i++) { // Başlık satırını atlıyoruz
+            td = tr[i].getElementsByClassName("testimonial-name")[0]; // "Yemek Adı" sütununu al
+            if (td) {
+                txtValue = td.textContent || td.innerText;
+                if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+</script>
+
+
+

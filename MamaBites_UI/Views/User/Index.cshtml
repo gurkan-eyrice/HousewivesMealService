@@ -1,0 +1,17 @@
+﻿@model GetByIdUserWithRoleIdDto
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_DefaultLayout.cshtml";
+}
+
+<div class="row">
+    <!-- Sol Taraf -->
+    <div class="col-lg-6">
+        @await Component.InvokeAsync("_UserPageUserInfoComponentPartial", new { id = Model.UserId })
+    </div>
+
+    <!-- Sağ Taraf -->
+    <div class="col-lg-6">
+        @await Component.InvokeAsync("_UserPageAdsComponentPartial", new { id = Model.UserId, page = ViewData["CurrentPagee"] ?? 1 })
+    </div>
+</div>
